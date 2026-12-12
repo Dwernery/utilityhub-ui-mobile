@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { accents, colors, radius, spacing, tabularNums, type } from '@/constants/theme';
 import type { Course } from '@/lib/courses/types';
-import { courseStatus, progressFraction } from '@/lib/courses/utils/stats';
+import { courseStatus, percentLabel, progressFraction } from '@/lib/courses/utils/stats';
 
 import { CourseCover } from './course-cover';
 
@@ -29,7 +29,7 @@ export const CourseRow = memo(function CourseRow({ course, onPress, onStep, last
       <Pressable
         onPress={() => onPress(course)}
         accessibilityRole="button"
-        accessibilityLabel={`${course.title}, by ${course.creatorName}, ${course.completedLessons} of ${course.totalLessons} lessons${done ? ', finished' : ''}`}
+        accessibilityLabel={`${course.title}, by ${course.creatorName}, ${course.completedLessons} of ${course.totalLessons} lessons, ${percentLabel(course.completedLessons, course.totalLessons)}${done ? ', finished' : ''}`}
         accessibilityHint="Opens course details"
         style={({ pressed }) => [styles.main, pressed && styles.pressed]}>
         <CourseCover course={course} width={COVER} />
@@ -38,7 +38,6 @@ export const CourseRow = memo(function CourseRow({ course, onPress, onStep, last
             <Text style={[type.subheadline, styles.title, done && styles.doneTitle]} numberOfLines={2}>
               {course.title}
             </Text>
-            {done && <SymbolView name="checkmark.circle.fill" size={14} tintColor={colors.positive} />}
           </View>
           <Text style={[type.caption1, styles.muted]} numberOfLines={1}>
             {course.creatorName}
@@ -52,6 +51,9 @@ export const CourseRow = memo(function CourseRow({ course, onPress, onStep, last
             />
             <Text style={[type.caption2, tabularNums, styles.muted]}>
               {course.completedLessons}/{course.totalLessons}
+            </Text>
+            <Text style={[type.caption2, tabularNums, styles.muted, styles.pct]}>
+              {percentLabel(course.completedLessons, course.totalLessons)}
             </Text>
           </View>
         </View>
@@ -125,6 +127,7 @@ const styles = StyleSheet.create({
   muted: { color: colors.secondaryLabel },
   progressLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: 2 },
   bar: { flex: 1 },
+  pct: { minWidth: 30, textAlign: 'right', fontWeight: '600' },
   stepper: { flexDirection: 'row', alignItems: 'center' },
   step: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
   separator: {
