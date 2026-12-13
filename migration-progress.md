@@ -83,6 +83,7 @@ Not covered: typing (the iOS 27 simulator clipboard doesn't work, and the driver
 - Home: cards are display-only, since the tab bar handles navigation (your call). Dropped the web's "Live" pills.
 - Courses: the web reorders groups and renames creators/groups inline in a window; the app uses a sheet with prompts. The web shows groups in two columns on wide screens; the app keeps one readable column. The app adds "tap the count to type it" on the course sheet, which the web does by editing the course.
 - Home Finances card: no graph, whole-dollar amounts. This matches the web card at phone width.
+- Home compact landscape (app only, 2026-12-12): on wide, short screens (unfolded Duo or iPad in landscape) Home drops the title and logo line, uses even 20 pt margins and slightly tighter card spacing, so all four tiles fit on one screen. Left out of the web on purpose: the web is only used on a laptop, where scrolling is fine.
 - `MCUCurrentlyWatching` on the web keyed rows by `item.id`, which is undefined for movies. Native keys rows by `globalId`.
 - Book forms: switching status to Reading/Read fills an empty start/end date with today. The web left them blank and then failed validation on save.
 - Book forms: Save is a prominent checkmark and Cancel asks before discarding. Swipe-to-dismiss is blocked while there are unsaved edits.
