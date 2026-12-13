@@ -79,8 +79,10 @@ export default function Home() {
           contentContainerStyle={[
             styles.content,
             compact && {
-              paddingTop: insets.top + spacing.xl,
-              paddingBottom: insets.bottom + spacing.xl,
+              // The margin or the safe area, whichever is larger. Adding both made the page taller
+              // than the screen, so it scrolled.
+              paddingTop: Math.max(insets.top, spacing.xl),
+              paddingBottom: Math.max(insets.bottom, spacing.xl),
               gap: spacing.md,
             },
           ]}
