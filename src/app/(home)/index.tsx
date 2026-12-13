@@ -53,6 +53,51 @@ export default function Home() {
     }
   };
 
+  const cards = threeColumn ? (
+    // Widest: Library | MCU | Courses at equal height, then Finances (the web's layout).
+    <>
+      <View style={[styles.columns, compact && styles.columnsCompact]}>
+        <View style={styles.column}>
+          <LibraryHomeCard style={styles.fill} />
+        </View>
+        <View style={styles.column}>
+          <McuHomeCard style={styles.fill} />
+        </View>
+        <View style={styles.column}>
+          <CoursesHomeCard style={styles.fill} />
+        </View>
+      </View>
+      <FinancesHomeCard />
+    </>
+  ) : twoColumn ? (
+    // Wide: Library | MCU at equal height, then Courses at the same column width (not stretched
+    // across the row), then Finances.
+    <>
+      <View style={styles.columns}>
+        <View style={styles.column}>
+          <LibraryHomeCard style={styles.fill} />
+        </View>
+        <View style={styles.column}>
+          <McuHomeCard style={styles.fill} />
+        </View>
+      </View>
+      <View style={styles.columns}>
+        <View style={styles.column}>
+          <CoursesHomeCard />
+        </View>
+        <View style={styles.column} />
+      </View>
+      <FinancesHomeCard />
+    </>
+  ) : (
+    <>
+      <LibraryHomeCard />
+      <McuHomeCard />
+      <CoursesHomeCard />
+      <FinancesHomeCard />
+    </>
+  );
+
   return (
     <>
       {/*
@@ -71,23 +116,26 @@ export default function Home() {
         />
       </Stack.Toolbar>
       <HomeCompactContext value={compact}>
-        <ScreenScrollView
-          // Compact: an even 20 pt margin all round, and it skips the automatic inset for the header,
-          // padding by the safe area itself.
-          gutter={compact ? spacing.xl : spacing.lg}
-          contentInsetAdjustmentBehavior={compact ? 'never' : 'automatic'}
-          contentContainerStyle={[
-            styles.content,
-            compact && {
-              // The margin or the safe area, whichever is larger. Adding both made the page taller
-              // than the screen, so it scrolled.
-              paddingTop: Math.max(insets.top, spacing.xl),
-              paddingBottom: Math.max(insets.bottom, spacing.xl),
-              gap: spacing.md,
-            },
-          ]}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
-          {!compact && (
+        {compact ? (
+          // Compact: a fixed page, not a scroll view. It fits on one screen, and iOS kept adding
+          // header and home-indicator insets to a scroll view here, so the page scrolled into empty
+          // space. An even 20 pt margin all round (the top safe area if larger), cards centred. No
+          // pull-to-refresh here; data still refreshes when the app comes back to the front.
+          <View
+            style={[
+              styles.compactPage,
+              {
+                paddingLeft: spacing.xl + insets.left,
+                paddingRight: spacing.xl + insets.right,
+                paddingVertical: Math.max(insets.top, spacing.xl),
+              },
+            ]}>
+            {cards}
+          </View>
+        ) : (
+          <ScreenScrollView
+            contentContainerStyle={styles.content}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
             <View style={styles.brand}>
               <Image
                 source={require('@/assets/images/logo.png')}
@@ -97,53 +145,9 @@ export default function Home() {
               />
               <Text style={[type.subheadline, styles.subtitle]}>Your personal command center</Text>
             </View>
-          )}
-
-          {threeColumn ? (
-            // Widest: Library | MCU | Courses at equal height, then Finances (the web's layout).
-            <>
-              <View style={[styles.columns, compact && styles.columnsCompact]}>
-                <View style={styles.column}>
-                  <LibraryHomeCard style={styles.fill} />
-                </View>
-                <View style={styles.column}>
-                  <McuHomeCard style={styles.fill} />
-                </View>
-                <View style={styles.column}>
-                  <CoursesHomeCard style={styles.fill} />
-                </View>
-              </View>
-              <FinancesHomeCard />
-            </>
-          ) : twoColumn ? (
-            // Wide: Library | MCU at equal height, then Courses at the same column width (not stretched
-            // across the row), then Finances.
-            <>
-              <View style={[styles.columns, compact && styles.columnsCompact]}>
-                <View style={styles.column}>
-                  <LibraryHomeCard style={styles.fill} />
-                </View>
-                <View style={styles.column}>
-                  <McuHomeCard style={styles.fill} />
-                </View>
-              </View>
-              <View style={[styles.columns, compact && styles.columnsCompact]}>
-                <View style={styles.column}>
-                  <CoursesHomeCard />
-                </View>
-                <View style={styles.column} />
-              </View>
-              <FinancesHomeCard />
-            </>
-          ) : (
-            <>
-              <LibraryHomeCard />
-              <McuHomeCard />
-              <CoursesHomeCard />
-              <FinancesHomeCard />
-            </>
-          )}
-        </ScreenScrollView>
+            {cards}
+          </ScreenScrollView>
+        )}
       </HomeCompactContext>
     </>
   );
@@ -156,6 +160,9 @@ const styles = StyleSheet.create({
   subtitle: { color: colors.secondaryLabel },
   columns: { flexDirection: 'row', gap: spacing.lg, alignItems: 'stretch' },
   columnsCompact: { gap: spacing.md },
+  compactPage: { flex: 1, justifyContent: 'center', gap: spacing.md, backgroundColor: colors.groupedBackground },
   column: { flex: 1, minWidth: 0 },
-  fill: { flex: 1 },
+  // Grow to the row's tallest card, from the card's own height (flex: 1 would start from zero,
+  // which collapses the cards on the fixed compact page).
+  fill: { flexGrow: 1 },
 });
