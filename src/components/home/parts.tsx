@@ -1,11 +1,22 @@
 import { SymbolView, type SFSymbol } from 'expo-symbols';
-import type { ReactNode } from 'react';
+import { createContext, use, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type ColorValue } from 'react-native';
 
 import { BookCover } from '@/components/library/book-cover';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { accents, colors, radius, spacing, tabularNums, type } from '@/constants/theme';
+
+/**
+ * True in Home's compact layout (wide but short: the unfolded Duo or iPad in landscape), where the
+ * cards tighten their spacing so the whole page fits on one screen.
+ */
+export const HomeCompactContext = createContext(false);
+
+/** Space between a card's header and its body: a little less in the compact layout. */
+export function useCardBodyStyle() {
+  return use(HomeCompactContext) ? styles.bodyCompact : styles.body;
+}
 
 /** Small uppercase-ish section label with an icon: "All-Time", "MCU Phases", "Currently reading"… */
 export function SectionLabel({ icon, children }: { icon: SFSymbol; children: ReactNode }) {
@@ -21,7 +32,8 @@ export { MetricRow, type Metric } from '@/components/ui/metric-row';
 
 /** Hairline between sections inside a card. */
 export function CardDivider() {
-  return <View style={styles.cardDivider} />;
+  const compact = use(HomeCompactContext);
+  return <View style={[styles.cardDivider, compact && styles.cardDividerCompact]} />;
 }
 
 /** Cover + title + progress bar + meta line ("currently reading / watching"). */
@@ -154,6 +166,9 @@ const styles = StyleSheet.create({
   sectionLabel: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: spacing.sm },
   sectionLabelText: { color: colors.secondaryLabel, fontWeight: '600' },
   cardDivider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.separator, marginVertical: spacing.md },
+  cardDividerCompact: { marginVertical: spacing.sm },
+  body: { marginTop: spacing.lg },
+  bodyCompact: { marginTop: spacing.md },
   itemRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   itemBody: { flex: 1, minWidth: 0, gap: 5 },
   itemLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },

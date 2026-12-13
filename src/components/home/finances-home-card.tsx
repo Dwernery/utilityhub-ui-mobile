@@ -14,7 +14,7 @@ import {
   type FinanceHomeSummary,
 } from '@/lib/finance/utils/homeSummary';
 
-import { CardDivider, CardError, CardSkeleton, MetricRow, RefreshNotice, SectionLabel } from './parts';
+import { CardDivider, CardError, CardSkeleton, MetricRow, RefreshNotice, SectionLabel, useCardBodyStyle } from './parts';
 
 const toneOf = (n: number | null) => (n == null || n === 0 ? colors.secondaryLabel : n > 0 ? colors.positive : colors.negative);
 
@@ -131,6 +131,7 @@ function AccountList({ accounts, fmt }: { accounts: AccountChange[]; fmt: Fmt })
  * phone width, like the web card; full cents in the wide layout.
  */
 export function FinancesHomeCard() {
+  const bodyStyle = useCardBodyStyle();
   const history = useNetWorthHistory();
   const transactions = useTransactions();
   const s = useMemo(() => financeHomeSummary(history.data, transactions.data), [history.data, transactions.data]);
@@ -160,7 +161,7 @@ export function FinancesHomeCard() {
       ) : history.isLoadingError ? (
         <CardError what="finances" error={history.error} onRetry={history.refetch} />
       ) : (
-        <View style={styles.body}>
+        <View style={bodyStyle}>
           {notice}
           {wide ? (
             // Wide: summary on the left, accounts on the right, so the 3-column list isn't stretched.
@@ -196,7 +197,6 @@ export function FinancesHomeCard() {
 }
 
 const styles = StyleSheet.create({
-  body: { marginTop: spacing.lg },
   accountRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },
   accountName: { flex: 0.9, color: colors.label },
   balance: { flex: 1, textAlign: 'right', color: colors.label, fontWeight: '600' },

@@ -14,15 +14,17 @@ import {
   ProgressItemRow,
   RefreshNotice,
   SectionLabel,
+  useCardBodyStyle,
 } from './parts';
 
 const statsMetrics = (s: ReadingStats) => [
-  { value: s.booksRead, label: 'Books', icon: 'book.closed' as const },
-  { value: s.pages.toLocaleString(), label: 'Pages', icon: 'book.pages' as const },
-  { value: s.avgRating ?? '—', label: 'Avg Rating', icon: 'star' as const },
+  { value: s.booksRead, label: 'Books' },
+  { value: s.pages.toLocaleString(), label: 'Pages' },
+  { value: s.avgRating ?? '—', label: 'Avg Rating' },
 ];
 
 export function LibraryHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
+  const bodyStyle = useCardBodyStyle();
   const { data: books = [], isPending, isLoadingError, isRefetchError, isFetching, error, refetch } = useBooks();
   const { allTime, thisYear, inProgress } = libraryHomeStats(books);
 
@@ -34,7 +36,7 @@ export function LibraryHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
       ) : isLoadingError ? (
         <CardError what="library" error={error} onRetry={refetch} />
       ) : (
-        <View style={styles.body}>
+        <View style={bodyStyle}>
           {isRefetchError && <RefreshNotice onRetry={refetch} retrying={isFetching} />}
           <SectionLabel icon="calendar">All-Time</SectionLabel>
           <MetricRow metrics={statsMetrics(allTime)} />
@@ -76,6 +78,5 @@ export function LibraryHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
 }
 
 const styles = StyleSheet.create({
-  body: { marginTop: spacing.lg },
   list: { gap: spacing.md },
 });

@@ -19,12 +19,14 @@ import {
   ProgressItemRow,
   RefreshNotice,
   SectionLabel,
+  useCardBodyStyle,
 } from './parts';
 
 const breakdownMetrics = (stats: WatchStats) =>
-  BREAKDOWN.map(({ key, doneKey, label, icon }) => ({ value: `${stats[doneKey]}/${stats[key]}`, label, icon }));
+  BREAKDOWN.map(({ key, doneKey, label }) => ({ value: `${stats[doneKey]}/${stats[key]}`, label }));
 
 export function McuHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
+  const bodyStyle = useCardBodyStyle();
   const { watched, phases, expandedCategories } = useMcuTracker();
   const { data, isPending, isLoadingError, isRefetchError, isFetching, error, refetch } = useMcuTrackerData();
 
@@ -43,7 +45,7 @@ export function McuHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
       ) : isLoadingError ? (
         <CardError what="MCU data" error={error} onRetry={refetch} />
       ) : (
-        <View style={styles.body}>
+        <View style={bodyStyle}>
           {isRefetchError && <RefreshNotice onRetry={refetch} retrying={isFetching} />}
           <SectionLabel icon="sparkles">MCU Phases</SectionLabel>
           <MetricRow metrics={breakdownMetrics(mcuStats)} />
@@ -81,6 +83,5 @@ export function McuHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
 }
 
 const styles = StyleSheet.create({
-  body: { marginTop: spacing.lg },
   list: { gap: spacing.md },
 });

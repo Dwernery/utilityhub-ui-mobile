@@ -15,6 +15,7 @@ import {
   ProgressItemRow,
   RefreshNotice,
   SectionLabel,
+  useCardBodyStyle,
 } from './parts';
 
 /**
@@ -22,6 +23,7 @@ import {
  * the Library and MCU cards. Mirrors the web's CoursesHomeCard.
  */
 export function CoursesHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
+  const bodyStyle = useCardBodyStyle();
   const { data: courses = [], isPending, isLoadingError, isRefetchError, isFetching, error, refetch } = useCourses();
   const { overall, inProgress } = coursesHomeStats(courses);
 
@@ -33,27 +35,23 @@ export function CoursesHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
       ) : isLoadingError ? (
         <CardError what="courses" error={error} onRetry={refetch} />
       ) : (
-        <View style={styles.body}>
+        <View style={bodyStyle}>
           {isRefetchError && <RefreshNotice onRetry={refetch} retrying={isFetching} />}
           <SectionLabel icon="checklist">Lessons</SectionLabel>
           <MetricRow
             metrics={[
-              { value: overall.completedLessons.toLocaleString(), label: 'Done', icon: 'checkmark.circle' },
-              {
-                value: (overall.totalLessons - overall.completedLessons).toLocaleString(),
-                label: 'Left',
-                icon: 'hourglass',
-              },
-              { value: percentLabel(overall.completedLessons, overall.totalLessons), label: 'Complete', icon: 'percent' },
+              { value: overall.completedLessons.toLocaleString(), label: 'Done' },
+              { value: (overall.totalLessons - overall.completedLessons).toLocaleString(), label: 'Left' },
+              { value: percentLabel(overall.completedLessons, overall.totalLessons), label: 'Complete' },
             ]}
           />
           <CardDivider />
           <SectionLabel icon="graduationcap">Courses</SectionLabel>
           <MetricRow
             metrics={[
-              { value: overall.coursesDone, label: 'Finished', icon: 'checkmark.circle' },
-              { value: overall.coursesInProgress, label: 'In progress', icon: 'play.circle' },
-              { value: overall.coursesNotStarted, label: 'In queue', icon: 'clock' },
+              { value: overall.coursesDone, label: 'Finished' },
+              { value: overall.coursesInProgress, label: 'In progress' },
+              { value: overall.coursesNotStarted, label: 'In queue' },
             ]}
           />
           <CardDivider />
@@ -88,6 +86,5 @@ export function CoursesHomeCard({ style }: { style?: StyleProp<ViewStyle> }) {
 }
 
 const styles = StyleSheet.create({
-  body: { marginTop: spacing.lg },
   list: { gap: spacing.md },
 });
