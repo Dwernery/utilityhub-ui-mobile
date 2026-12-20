@@ -1,6 +1,6 @@
 import { daysBetween, isoMonth, isoYear, parseLocalDate, toIsoDate, todayIso } from '../../dates';
 import type { Target, TargetFrequency, TargetKind, TargetPayment, TargetPaymentRequest, TargetRequest } from '../types';
-import { parseMoney } from './currency';
+import { Currencyformatter, parseMoney } from './currency';
 
 // Targets: payments (financing, tax bills) and contribution limits, each an amount to reach
 // with payments logged against it, optionally on a schedule (monthly, twice a year…).
@@ -337,12 +337,5 @@ export function paymentFormToRequest(form: PaymentForm): Checked<TargetPaymentRe
   return { ok: true, value: { paidOn: form.paidOn, amount: amount.value, note: note || null } };
 }
 
-const moneyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
-
-/** "$1,250" for whole dollars, "$1,250.50" otherwise. */
-export const formatMoney = (n: number) => moneyFormatter.format(Number(n)).replace(/\.(\d)$/, '.$10');
+/** "$1,250.00": always with cents, like the rest of Finances. */
+export const formatMoney = (n: number) => Currencyformatter.format(Number(n));
