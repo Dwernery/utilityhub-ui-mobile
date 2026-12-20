@@ -357,6 +357,188 @@
         "name": "Salary",
         "amount": 90000
       }
+    ],
+    "targets": [
+      {
+        "id": 1,
+        "name": "Couch",
+        "kind": "PAYMENT",
+        "frequency": "MONTHLY",
+        "targetAmount": 3000,
+        "startDate": "2026-01-01",
+        "dueDate": "2026-12-31",
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": [
+          {
+            "id": 101,
+            "paidOn": "2026-01-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 102,
+            "paidOn": "2026-02-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 103,
+            "paidOn": "2026-03-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 104,
+            "paidOn": "2026-04-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 105,
+            "paidOn": "2026-05-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 106,
+            "paidOn": "2026-06-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 107,
+            "paidOn": "2026-07-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 108,
+            "paidOn": "2026-08-05",
+            "amount": 250,
+            "note": null
+          },
+          {
+            "id": 109,
+            "paidOn": "2026-09-05",
+            "amount": 250,
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Roth 2026",
+        "kind": "CONTRIBUTION",
+        "frequency": null,
+        "targetAmount": 7500,
+        "startDate": "2026-01-01",
+        "dueDate": "2027-04-15",
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": [
+          {
+            "id": 201,
+            "paidOn": "2026-11-03",
+            "amount": 1500,
+            "note": null
+          },
+          {
+            "id": 202,
+            "paidOn": "2026-02-01",
+            "amount": 3000,
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Property tax 2026",
+        "kind": "PAYMENT",
+        "frequency": "SEMIANNUAL",
+        "targetAmount": 4800,
+        "startDate": "2026-01-01",
+        "dueDate": "2026-12-01",
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": [
+          {
+            "id": 301,
+            "paidOn": "2026-06-01",
+            "amount": 2400,
+            "note": "1st half"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Roth 2025",
+        "kind": "CONTRIBUTION",
+        "frequency": null,
+        "targetAmount": 7000,
+        "startDate": "2025-01-01",
+        "dueDate": "2026-04-15",
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": [
+          {
+            "id": 401,
+            "paidOn": "2025-03-01",
+            "amount": 7000,
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Car insurance",
+        "kind": "PAYMENT",
+        "frequency": null,
+        "targetAmount": 600,
+        "startDate": null,
+        "dueDate": "2026-10-01",
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": []
+      },
+      {
+        "id": 6,
+        "name": "Laptop",
+        "kind": "PAYMENT",
+        "frequency": null,
+        "targetAmount": 1200,
+        "startDate": null,
+        "dueDate": null,
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": [
+          {
+            "id": 601,
+            "paidOn": "2026-10-10",
+            "amount": 200,
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "HSA 2025",
+        "kind": "CONTRIBUTION",
+        "frequency": null,
+        "targetAmount": 4300,
+        "startDate": "2025-01-01",
+        "dueDate": "2026-04-15",
+        "notes": null,
+        "createdAt": "2026-01-01T15:00:00Z",
+        "payments": [
+          {
+            "id": 701,
+            "paidOn": "2025-06-01",
+            "amount": 4000,
+            "note": null
+          }
+        ]
+      }
     ]
   },
   "cases": [
@@ -1643,6 +1825,1901 @@
       "args": null,
       "expected": {
         "2022": 48173.05
+      }
+    },
+    {
+      "fn": "TARGET_KINDS",
+      "note": "the two kinds, in page order",
+      "args": null,
+      "expected": ["PAYMENT", "CONTRIBUTION"]
+    },
+    {
+      "fn": "FREQUENCIES",
+      "note": "how often a target can be paid",
+      "args": null,
+      "expected": [
+        {
+          "value": "MONTHLY",
+          "label": "Monthly",
+          "months": 1
+        },
+        {
+          "value": "QUARTERLY",
+          "label": "Quarterly",
+          "months": 3
+        },
+        {
+          "value": "SEMIANNUAL",
+          "label": "Twice a year",
+          "months": 6
+        },
+        {
+          "value": "ANNUAL",
+          "label": "Yearly",
+          "months": 12
+        }
+      ]
+    },
+    {
+      "fn": "frequencyLabel",
+      "note": "a schedule",
+      "args": ["SEMIANNUAL"],
+      "expected": "Twice a year"
+    },
+    {
+      "fn": "frequencyLabel",
+      "note": "no schedule is flexible",
+      "args": [null],
+      "expected": "Flexible"
+    },
+    {
+      "fn": "targetProgress",
+      "note": "monthly: the rest split over the installments left",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 101,
+              "paidOn": "2026-01-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 102,
+              "paidOn": "2026-02-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 103,
+              "paidOn": "2026-03-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 104,
+              "paidOn": "2026-04-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 105,
+              "paidOn": "2026-05-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 106,
+              "paidOn": "2026-06-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 107,
+              "paidOn": "2026-07-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 108,
+              "paidOn": "2026-08-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 109,
+              "paidOn": "2026-09-05",
+              "amount": 250,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 2250,
+        "remaining": 750,
+        "fraction": 0.75,
+        "perPayment": 375,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "monthly: a payment since the last installment covers the next",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 101,
+              "paidOn": "2026-01-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 102,
+              "paidOn": "2026-02-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 103,
+              "paidOn": "2026-03-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 104,
+              "paidOn": "2026-04-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 105,
+              "paidOn": "2026-05-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 106,
+              "paidOn": "2026-06-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 107,
+              "paidOn": "2026-07-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 108,
+              "paidOn": "2026-08-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 109,
+              "paidOn": "2026-09-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 110,
+              "paidOn": "2026-10-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 111,
+              "paidOn": "2026-11-05",
+              "amount": 250,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 2750,
+        "remaining": 250,
+        "fraction": 0.916667,
+        "perPayment": 250,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "monthly: installments before the start date don't count",
+      "args": [
+        {
+          "id": 20,
+          "name": "Card",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 5500,
+          "startDate": "2026-12-20",
+          "dueDate": "2027-03-16",
+          "notes": null,
+          "createdAt": "2026-12-20T15:00:00Z",
+          "payments": [
+            {
+              "id": 21,
+              "paidOn": "2026-12-20",
+              "amount": 100,
+              "note": null
+            }
+          ]
+        },
+        "2026-12-20"
+      ],
+      "expected": {
+        "paid": 100,
+        "remaining": 5400,
+        "fraction": 0.018182,
+        "perPayment": 1800,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "monthly: a small payment doesn't cover the next installment",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 101,
+              "paidOn": "2026-01-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 102,
+              "paidOn": "2026-02-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 103,
+              "paidOn": "2026-03-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 104,
+              "paidOn": "2026-04-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 105,
+              "paidOn": "2026-05-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 106,
+              "paidOn": "2026-06-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 107,
+              "paidOn": "2026-07-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 108,
+              "paidOn": "2026-08-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 109,
+              "paidOn": "2026-09-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 110,
+              "paidOn": "2026-10-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 111,
+              "paidOn": "2026-11-05",
+              "amount": 100,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 2600,
+        "remaining": 400,
+        "fraction": 0.866667,
+        "perPayment": 200,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "flexible: months stand in for installments",
+      "args": [
+        {
+          "id": 2,
+          "name": "Roth 2026",
+          "kind": "CONTRIBUTION",
+          "frequency": null,
+          "targetAmount": 7500,
+          "startDate": "2026-01-01",
+          "dueDate": "2027-04-15",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 201,
+              "paidOn": "2026-11-03",
+              "amount": 1500,
+              "note": null
+            },
+            {
+              "id": 202,
+              "paidOn": "2026-02-01",
+              "amount": 3000,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 4500,
+        "remaining": 3000,
+        "fraction": 0.6,
+        "perPayment": 600,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "twice a year: one installment left",
+      "args": [
+        {
+          "id": 3,
+          "name": "Property tax 2026",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": 4800,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 301,
+              "paidOn": "2026-06-01",
+              "amount": 2400,
+              "note": "1st half"
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 2400,
+        "remaining": 2400,
+        "fraction": 0.5,
+        "perPayment": 2400,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "twice a year: a missed installment rolls into the next",
+      "args": [
+        {
+          "id": 3,
+          "name": "Property tax 2026",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": 4800,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-07-01"
+      ],
+      "expected": {
+        "paid": 0,
+        "remaining": 4800,
+        "fraction": 0,
+        "perPayment": 4800,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "twice a year: the last installment needs the rest",
+      "args": [
+        {
+          "id": 3,
+          "name": "Property tax 2026",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": 4800,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 1,
+              "paidOn": "2026-06-01",
+              "amount": 2400,
+              "note": null
+            },
+            {
+              "id": 2,
+              "paidOn": "2026-10-01",
+              "amount": 1000,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 3400,
+        "remaining": 1400,
+        "fraction": 0.708333,
+        "perPayment": 1400,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "contribution at its limit is done",
+      "args": [
+        {
+          "id": 4,
+          "name": "Roth 2025",
+          "kind": "CONTRIBUTION",
+          "frequency": null,
+          "targetAmount": 7000,
+          "startDate": "2025-01-01",
+          "dueDate": "2026-04-15",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 401,
+              "paidOn": "2025-03-01",
+              "amount": 7000,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 7000,
+        "remaining": 0,
+        "fraction": 1,
+        "perPayment": null,
+        "status": "done"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "payment past its due date stays open, with no amount",
+      "args": [
+        {
+          "id": 5,
+          "name": "Car insurance",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 600,
+          "startDate": null,
+          "dueDate": "2026-10-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 0,
+        "remaining": 600,
+        "fraction": 0,
+        "perPayment": null,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "no dates: open, with no amount",
+      "args": [
+        {
+          "id": 6,
+          "name": "Laptop",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 1200,
+          "startDate": null,
+          "dueDate": null,
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 601,
+              "paidOn": "2026-10-10",
+              "amount": 200,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 200,
+        "remaining": 1000,
+        "fraction": 0.166667,
+        "perPayment": null,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "contribution past its deadline with room left is closed",
+      "args": [
+        {
+          "id": 7,
+          "name": "HSA 2025",
+          "kind": "CONTRIBUTION",
+          "frequency": null,
+          "targetAmount": 4300,
+          "startDate": "2025-01-01",
+          "dueDate": "2026-04-15",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 701,
+              "paidOn": "2025-06-01",
+              "amount": 4000,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 4000,
+        "remaining": 300,
+        "fraction": 0.930233,
+        "perPayment": null,
+        "status": "closed"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "contribution past its limit is done",
+      "args": [
+        {
+          "id": 2,
+          "name": "Roth 2026",
+          "kind": "CONTRIBUTION",
+          "frequency": null,
+          "targetAmount": 4000,
+          "startDate": "2026-01-01",
+          "dueDate": "2027-04-15",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 201,
+              "paidOn": "2026-11-03",
+              "amount": 1500,
+              "note": null
+            },
+            {
+              "id": 202,
+              "paidOn": "2026-02-01",
+              "amount": 3000,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 4500,
+        "remaining": 0,
+        "fraction": 1,
+        "perPayment": null,
+        "status": "done"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "due today: one installment",
+      "args": [
+        {
+          "id": 5,
+          "name": "Car insurance",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 600,
+          "startDate": null,
+          "dueDate": "2026-11-15",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paid": 0,
+        "remaining": 600,
+        "fraction": 0,
+        "perPayment": 600,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "monthly on the 31st falls on the last day of shorter months",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-02-10"
+      ],
+      "expected": {
+        "paid": 0,
+        "remaining": 3000,
+        "fraction": 0,
+        "perPayment": 272.73,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "targetProgress",
+      "note": "no start date: counts from the day it was added",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": null,
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-03-10"
+      ],
+      "expected": {
+        "paid": 0,
+        "remaining": 3000,
+        "fraction": 0,
+        "perPayment": 300,
+        "status": "open"
+      }
+    },
+    {
+      "fn": "groupTargets",
+      "note": "sections by kind, soonest due first; finished last",
+      "args": [
+        {
+          "$fixture": "targets"
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "sections": [
+          {
+            "kind": "PAYMENT",
+            "items": [
+              {
+                "target": {
+                  "id": 5,
+                  "name": "Car insurance",
+                  "kind": "PAYMENT",
+                  "frequency": null,
+                  "targetAmount": 600,
+                  "startDate": null,
+                  "dueDate": "2026-10-01",
+                  "notes": null,
+                  "createdAt": "2026-01-01T15:00:00Z",
+                  "payments": []
+                },
+                "progress": {
+                  "paid": 0,
+                  "remaining": 600,
+                  "fraction": 0,
+                  "perPayment": null,
+                  "status": "open"
+                }
+              },
+              {
+                "target": {
+                  "id": 3,
+                  "name": "Property tax 2026",
+                  "kind": "PAYMENT",
+                  "frequency": "SEMIANNUAL",
+                  "targetAmount": 4800,
+                  "startDate": "2026-01-01",
+                  "dueDate": "2026-12-01",
+                  "notes": null,
+                  "createdAt": "2026-01-01T15:00:00Z",
+                  "payments": [
+                    {
+                      "id": 301,
+                      "paidOn": "2026-06-01",
+                      "amount": 2400,
+                      "note": "1st half"
+                    }
+                  ]
+                },
+                "progress": {
+                  "paid": 2400,
+                  "remaining": 2400,
+                  "fraction": 0.5,
+                  "perPayment": 2400,
+                  "status": "open"
+                }
+              },
+              {
+                "target": {
+                  "id": 1,
+                  "name": "Couch",
+                  "kind": "PAYMENT",
+                  "frequency": "MONTHLY",
+                  "targetAmount": 3000,
+                  "startDate": "2026-01-01",
+                  "dueDate": "2026-12-31",
+                  "notes": null,
+                  "createdAt": "2026-01-01T15:00:00Z",
+                  "payments": [
+                    {
+                      "id": 101,
+                      "paidOn": "2026-01-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 102,
+                      "paidOn": "2026-02-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 103,
+                      "paidOn": "2026-03-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 104,
+                      "paidOn": "2026-04-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 105,
+                      "paidOn": "2026-05-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 106,
+                      "paidOn": "2026-06-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 107,
+                      "paidOn": "2026-07-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 108,
+                      "paidOn": "2026-08-05",
+                      "amount": 250,
+                      "note": null
+                    },
+                    {
+                      "id": 109,
+                      "paidOn": "2026-09-05",
+                      "amount": 250,
+                      "note": null
+                    }
+                  ]
+                },
+                "progress": {
+                  "paid": 2250,
+                  "remaining": 750,
+                  "fraction": 0.75,
+                  "perPayment": 375,
+                  "status": "open"
+                }
+              },
+              {
+                "target": {
+                  "id": 6,
+                  "name": "Laptop",
+                  "kind": "PAYMENT",
+                  "frequency": null,
+                  "targetAmount": 1200,
+                  "startDate": null,
+                  "dueDate": null,
+                  "notes": null,
+                  "createdAt": "2026-01-01T15:00:00Z",
+                  "payments": [
+                    {
+                      "id": 601,
+                      "paidOn": "2026-10-10",
+                      "amount": 200,
+                      "note": null
+                    }
+                  ]
+                },
+                "progress": {
+                  "paid": 200,
+                  "remaining": 1000,
+                  "fraction": 0.166667,
+                  "perPayment": null,
+                  "status": "open"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "CONTRIBUTION",
+            "items": [
+              {
+                "target": {
+                  "id": 2,
+                  "name": "Roth 2026",
+                  "kind": "CONTRIBUTION",
+                  "frequency": null,
+                  "targetAmount": 7500,
+                  "startDate": "2026-01-01",
+                  "dueDate": "2027-04-15",
+                  "notes": null,
+                  "createdAt": "2026-01-01T15:00:00Z",
+                  "payments": [
+                    {
+                      "id": 201,
+                      "paidOn": "2026-11-03",
+                      "amount": 1500,
+                      "note": null
+                    },
+                    {
+                      "id": 202,
+                      "paidOn": "2026-02-01",
+                      "amount": 3000,
+                      "note": null
+                    }
+                  ]
+                },
+                "progress": {
+                  "paid": 4500,
+                  "remaining": 3000,
+                  "fraction": 0.6,
+                  "perPayment": 600,
+                  "status": "open"
+                }
+              }
+            ]
+          }
+        ],
+        "finished": [
+          {
+            "target": {
+              "id": 7,
+              "name": "HSA 2025",
+              "kind": "CONTRIBUTION",
+              "frequency": null,
+              "targetAmount": 4300,
+              "startDate": "2025-01-01",
+              "dueDate": "2026-04-15",
+              "notes": null,
+              "createdAt": "2026-01-01T15:00:00Z",
+              "payments": [
+                {
+                  "id": 701,
+                  "paidOn": "2025-06-01",
+                  "amount": 4000,
+                  "note": null
+                }
+              ]
+            },
+            "progress": {
+              "paid": 4000,
+              "remaining": 300,
+              "fraction": 0.930233,
+              "perPayment": null,
+              "status": "closed"
+            }
+          },
+          {
+            "target": {
+              "id": 4,
+              "name": "Roth 2025",
+              "kind": "CONTRIBUTION",
+              "frequency": null,
+              "targetAmount": 7000,
+              "startDate": "2025-01-01",
+              "dueDate": "2026-04-15",
+              "notes": null,
+              "createdAt": "2026-01-01T15:00:00Z",
+              "payments": [
+                {
+                  "id": 401,
+                  "paidOn": "2025-03-01",
+                  "amount": 7000,
+                  "note": null
+                }
+              ]
+            },
+            "progress": {
+              "paid": 7000,
+              "remaining": 0,
+              "fraction": 1,
+              "perPayment": null,
+              "status": "done"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fn": "groupTargets",
+      "note": "no targets",
+      "args": [[], "2026-11-15"],
+      "expected": {
+        "sections": [],
+        "finished": []
+      }
+    },
+    {
+      "fn": "targetsSummary",
+      "note": "tiles across both kinds",
+      "args": [
+        {
+          "$fixture": "targets"
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "leftToPay": 4750,
+        "leftToContribute": 3000,
+        "paidThisYear": 4850,
+        "contributedThisYear": 4500
+      }
+    },
+    {
+      "fn": "targetsSummary",
+      "note": "a contribution and a payment: each year total counts its own kind",
+      "args": [
+        [
+          {
+            "id": 2,
+            "name": "Roth 2026",
+            "kind": "CONTRIBUTION",
+            "frequency": null,
+            "targetAmount": 7500,
+            "startDate": "2026-01-01",
+            "dueDate": "2027-04-15",
+            "notes": null,
+            "createdAt": "2026-01-01T15:00:00Z",
+            "payments": [
+              {
+                "id": 201,
+                "paidOn": "2026-11-03",
+                "amount": 1500,
+                "note": null
+              },
+              {
+                "id": 202,
+                "paidOn": "2026-02-01",
+                "amount": 3000,
+                "note": null
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "name": "Laptop",
+            "kind": "PAYMENT",
+            "frequency": null,
+            "targetAmount": 1200,
+            "startDate": null,
+            "dueDate": null,
+            "notes": null,
+            "createdAt": "2026-01-01T15:00:00Z",
+            "payments": [
+              {
+                "id": 601,
+                "paidOn": "2026-10-10",
+                "amount": 200,
+                "note": null
+              }
+            ]
+          }
+        ],
+        "2026-11-15"
+      ],
+      "expected": {
+        "leftToPay": 1000,
+        "leftToContribute": 3000,
+        "paidThisYear": 200,
+        "contributedThisYear": 4500
+      }
+    },
+    {
+      "fn": "targetsSummary",
+      "note": "no targets",
+      "args": [[], "2026-11-15"],
+      "expected": {
+        "leftToPay": 0,
+        "leftToContribute": 0,
+        "paidThisYear": 0,
+        "contributedThisYear": 0
+      }
+    },
+    {
+      "fn": "targetChartSeries",
+      "note": "with dates: steps from the start, pace line, today point",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 101,
+              "paidOn": "2026-01-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 102,
+              "paidOn": "2026-02-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 103,
+              "paidOn": "2026-03-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 104,
+              "paidOn": "2026-04-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 105,
+              "paidOn": "2026-05-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 106,
+              "paidOn": "2026-06-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 107,
+              "paidOn": "2026-07-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 108,
+              "paidOn": "2026-08-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 109,
+              "paidOn": "2026-09-05",
+              "amount": 250,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "origin": "2026-01-01",
+        "paid": [
+          {
+            "date": "2026-01-01",
+            "day": 0,
+            "value": 0
+          },
+          {
+            "date": "2026-01-05",
+            "day": 4,
+            "value": 250
+          },
+          {
+            "date": "2026-02-05",
+            "day": 35,
+            "value": 500
+          },
+          {
+            "date": "2026-03-05",
+            "day": 63,
+            "value": 750
+          },
+          {
+            "date": "2026-04-05",
+            "day": 94,
+            "value": 1000
+          },
+          {
+            "date": "2026-05-05",
+            "day": 124,
+            "value": 1250
+          },
+          {
+            "date": "2026-06-05",
+            "day": 155,
+            "value": 1500
+          },
+          {
+            "date": "2026-07-05",
+            "day": 185,
+            "value": 1750
+          },
+          {
+            "date": "2026-08-05",
+            "day": 216,
+            "value": 2000
+          },
+          {
+            "date": "2026-09-05",
+            "day": 247,
+            "value": 2250
+          },
+          {
+            "date": "2026-11-15",
+            "day": 318,
+            "value": 2250
+          }
+        ],
+        "pace": [
+          {
+            "date": "2026-01-01",
+            "day": 0,
+            "value": 0
+          },
+          {
+            "date": "2026-12-31",
+            "day": 364,
+            "value": 3000
+          }
+        ]
+      }
+    },
+    {
+      "fn": "targetChartSeries",
+      "note": "no start date: starts at the first payment, no pace",
+      "args": [
+        {
+          "id": 6,
+          "name": "Laptop",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 1200,
+          "startDate": null,
+          "dueDate": null,
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 601,
+              "paidOn": "2026-10-10",
+              "amount": 200,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "origin": "2026-10-10",
+        "paid": [
+          {
+            "date": "2026-10-10",
+            "day": 0,
+            "value": 200
+          },
+          {
+            "date": "2026-11-15",
+            "day": 36,
+            "value": 200
+          }
+        ],
+        "pace": null
+      }
+    },
+    {
+      "fn": "targetChartSeries",
+      "note": "payments on the same day add up into one point",
+      "args": [
+        {
+          "id": 5,
+          "name": "Car insurance",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 600,
+          "startDate": null,
+          "dueDate": "2026-10-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 1,
+              "paidOn": "2026-06-01",
+              "amount": 100,
+              "note": null
+            },
+            {
+              "id": 2,
+              "paidOn": "2026-06-01",
+              "amount": 50,
+              "note": null
+            }
+          ]
+        },
+        "2026-06-01"
+      ],
+      "expected": {
+        "origin": "2026-06-01",
+        "paid": [
+          {
+            "date": "2026-06-01",
+            "day": 0,
+            "value": 150
+          }
+        ],
+        "pace": null
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "valid form",
+      "args": [
+        {
+          "name": " Property tax 2026 ",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": "4,800",
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": "  "
+        }
+      ],
+      "expected": {
+        "ok": true,
+        "value": {
+          "name": "Property tax 2026",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": 4800,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": null
+        }
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "blank name",
+      "args": [
+        {
+          "name": "  ",
+          "kind": "PAYMENT",
+          "targetAmount": "5"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "Enter a name"
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "unknown kind",
+      "args": [
+        {
+          "name": "x",
+          "kind": "BILL",
+          "targetAmount": "5"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "Pick a kind"
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "unknown frequency",
+      "args": [
+        {
+          "name": "x",
+          "kind": "PAYMENT",
+          "frequency": "WEEKLY",
+          "targetAmount": "5"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "Pick how often it's paid"
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "zero amount",
+      "args": [
+        {
+          "name": "x",
+          "kind": "PAYMENT",
+          "targetAmount": "0"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "The target must be more than $0"
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "bad amount",
+      "args": [
+        {
+          "name": "x",
+          "kind": "PAYMENT",
+          "targetAmount": "abc"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "Enter an amount like 1,234.56"
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "start after due",
+      "args": [
+        {
+          "name": "x",
+          "kind": "PAYMENT",
+          "targetAmount": "5",
+          "startDate": "2027-01-01",
+          "dueDate": "2026-01-01"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "The start date must be on or before the due date"
+      }
+    },
+    {
+      "fn": "targetFormToRequest",
+      "note": "flexible, no dates",
+      "args": [
+        {
+          "name": "x",
+          "kind": "CONTRIBUTION",
+          "frequency": "",
+          "targetAmount": "5",
+          "startDate": "",
+          "dueDate": ""
+        }
+      ],
+      "expected": {
+        "ok": true,
+        "value": {
+          "name": "x",
+          "kind": "CONTRIBUTION",
+          "frequency": null,
+          "targetAmount": 5,
+          "startDate": null,
+          "dueDate": null,
+          "notes": null
+        }
+      }
+    },
+    {
+      "fn": "paymentFormToRequest",
+      "note": "valid payment",
+      "args": [
+        {
+          "paidOn": "2026-11-01",
+          "amount": "250.5",
+          "note": " Nov "
+        }
+      ],
+      "expected": {
+        "ok": true,
+        "value": {
+          "paidOn": "2026-11-01",
+          "amount": 250.5,
+          "note": "Nov"
+        }
+      }
+    },
+    {
+      "fn": "paymentFormToRequest",
+      "note": "missing date",
+      "args": [
+        {
+          "paidOn": "",
+          "amount": "5"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "Pick a date"
+      }
+    },
+    {
+      "fn": "paymentFormToRequest",
+      "note": "zero amount",
+      "args": [
+        {
+          "paidOn": "2026-11-01",
+          "amount": "0"
+        }
+      ],
+      "expected": {
+        "ok": false,
+        "error": "The amount must be more than $0"
+      }
+    },
+    {
+      "fn": "formatMoney",
+      "note": "whole dollars drop the cents",
+      "args": [1250],
+      "expected": "$1,250"
+    },
+    {
+      "fn": "formatMoney",
+      "note": "cents keep two digits",
+      "args": [1250.5],
+      "expected": "$1,250.50"
+    },
+    {
+      "fn": "chartTicks",
+      "note": "over a year: months, at most 6",
+      "args": ["2026-01-01", 364, 6],
+      "expected": [
+        {
+          "day": 0,
+          "label": "Jan 26"
+        },
+        {
+          "day": 73,
+          "label": "Mar 26"
+        },
+        {
+          "day": 146,
+          "label": "May 26"
+        },
+        {
+          "day": 218,
+          "label": "Aug 26"
+        },
+        {
+          "day": 291,
+          "label": "Oct 26"
+        },
+        {
+          "day": 364,
+          "label": "Dec 26"
+        }
+      ]
+    },
+    {
+      "fn": "chartTicks",
+      "note": "three months: days",
+      "args": ["2026-12-20", 86, 6],
+      "expected": [
+        {
+          "day": 0,
+          "label": "Dec 20"
+        },
+        {
+          "day": 17,
+          "label": "Jan 6"
+        },
+        {
+          "day": 34,
+          "label": "Jan 23"
+        },
+        {
+          "day": 52,
+          "label": "Feb 10"
+        },
+        {
+          "day": 69,
+          "label": "Feb 27"
+        },
+        {
+          "day": 86,
+          "label": "Mar 16"
+        }
+      ]
+    },
+    {
+      "fn": "chartTicks",
+      "note": "four months: months, never repeated",
+      "args": ["2026-12-20", 120, 6],
+      "expected": [
+        {
+          "day": 0,
+          "label": "Dec 26"
+        },
+        {
+          "day": 40,
+          "label": "Jan 27"
+        },
+        {
+          "day": 80,
+          "label": "Mar 27"
+        },
+        {
+          "day": 120,
+          "label": "Apr 27"
+        }
+      ]
+    },
+    {
+      "fn": "chartTicks",
+      "note": "one day: just the two ends",
+      "args": ["2026-12-20", 1, 6],
+      "expected": [
+        {
+          "day": 0,
+          "label": "Dec 20"
+        },
+        {
+          "day": 1,
+          "label": "Dec 21"
+        }
+      ]
+    },
+    {
+      "fn": "chartTicks",
+      "note": "phone: three ticks",
+      "args": ["2026-01-01", 364, 3],
+      "expected": [
+        {
+          "day": 0,
+          "label": "Jan 26"
+        },
+        {
+          "day": 182,
+          "label": "Jul 26"
+        },
+        {
+          "day": 364,
+          "label": "Dec 26"
+        }
+      ]
+    },
+    {
+      "fn": "defaultFrequency",
+      "note": "a payment is monthly",
+      "args": ["PAYMENT"],
+      "expected": "MONTHLY"
+    },
+    {
+      "fn": "defaultFrequency",
+      "note": "a contribution has no schedule",
+      "args": ["CONTRIBUTION"],
+      "expected": ""
+    },
+    {
+      "fn": "emptyTargetForm",
+      "note": "a payment starts today",
+      "args": ["PAYMENT", "2026-11-15"],
+      "expected": {
+        "name": "",
+        "kind": "PAYMENT",
+        "frequency": "MONTHLY",
+        "targetAmount": "",
+        "startDate": "2026-11-15",
+        "dueDate": "",
+        "notes": ""
+      }
+    },
+    {
+      "fn": "emptyTargetForm",
+      "note": "a contribution has no start",
+      "args": ["CONTRIBUTION", "2026-11-15"],
+      "expected": {
+        "name": "",
+        "kind": "CONTRIBUTION",
+        "frequency": "",
+        "targetAmount": "",
+        "startDate": "",
+        "dueDate": "",
+        "notes": ""
+      }
+    },
+    {
+      "fn": "targetToForm",
+      "note": "every field as a string",
+      "args": [
+        {
+          "id": 3,
+          "name": "Property tax 2026",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": 4800,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 301,
+              "paidOn": "2026-06-01",
+              "amount": 2400,
+              "note": "1st half"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "name": "Property tax 2026",
+        "kind": "PAYMENT",
+        "frequency": "SEMIANNUAL",
+        "targetAmount": "4800",
+        "startDate": "2026-01-01",
+        "dueDate": "2026-12-01",
+        "notes": ""
+      }
+    },
+    {
+      "fn": "targetToForm",
+      "note": "nulls become empty",
+      "args": [
+        {
+          "id": 6,
+          "name": "Laptop",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 1200,
+          "startDate": null,
+          "dueDate": null,
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 601,
+              "paidOn": "2026-10-10",
+              "amount": 200,
+              "note": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "name": "Laptop",
+        "kind": "PAYMENT",
+        "frequency": "",
+        "targetAmount": "1200",
+        "startDate": "",
+        "dueDate": "",
+        "notes": ""
+      }
+    },
+    {
+      "fn": "newPaymentForm",
+      "note": "the last payment's amount",
+      "args": [
+        {
+          "id": 1,
+          "name": "Couch",
+          "kind": "PAYMENT",
+          "frequency": "MONTHLY",
+          "targetAmount": 3000,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-31",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": [
+            {
+              "id": 101,
+              "paidOn": "2026-01-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 102,
+              "paidOn": "2026-02-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 103,
+              "paidOn": "2026-03-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 104,
+              "paidOn": "2026-04-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 105,
+              "paidOn": "2026-05-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 106,
+              "paidOn": "2026-06-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 107,
+              "paidOn": "2026-07-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 108,
+              "paidOn": "2026-08-05",
+              "amount": 250,
+              "note": null
+            },
+            {
+              "id": 109,
+              "paidOn": "2026-09-05",
+              "amount": 250,
+              "note": null
+            }
+          ]
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paidOn": "2026-11-15",
+        "amount": "250",
+        "note": ""
+      }
+    },
+    {
+      "fn": "newPaymentForm",
+      "note": "no payments: the next installment",
+      "args": [
+        {
+          "id": 3,
+          "name": "Property tax 2026",
+          "kind": "PAYMENT",
+          "frequency": "SEMIANNUAL",
+          "targetAmount": 4800,
+          "startDate": "2026-01-01",
+          "dueDate": "2026-12-01",
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paidOn": "2026-11-15",
+        "amount": "4800",
+        "note": ""
+      }
+    },
+    {
+      "fn": "newPaymentForm",
+      "note": "no payments and no due date: blank",
+      "args": [
+        {
+          "id": 5,
+          "name": "Car insurance",
+          "kind": "PAYMENT",
+          "frequency": null,
+          "targetAmount": 600,
+          "startDate": null,
+          "dueDate": null,
+          "notes": null,
+          "createdAt": "2026-01-01T15:00:00Z",
+          "payments": []
+        },
+        "2026-11-15"
+      ],
+      "expected": {
+        "paidOn": "2026-11-15",
+        "amount": "",
+        "note": ""
+      }
+    },
+    {
+      "fn": "paymentToForm",
+      "note": "a payment as strings",
+      "args": [
+        {
+          "id": 1,
+          "paidOn": "2026-06-01",
+          "amount": 2400,
+          "note": null
+        }
+      ],
+      "expected": {
+        "paidOn": "2026-06-01",
+        "amount": "2400",
+        "note": ""
       }
     }
   ]

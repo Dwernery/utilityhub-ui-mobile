@@ -9,6 +9,24 @@ import { financeHomeSummary } from './homeSummary';
 import { getIncomeYears, getIncomeYoY, getSourcesForYear, getYearTotal } from './income';
 import { getMonthlyChartData, getYearMetrics, getYears, getYearStats, MONTH_LABELS, PRIOR_YEAR_ENDING_BALANCES } from './metrics';
 import { ASSET_TYPES, buildMonthlyRows, copyResultMessage, monthAccounts, previousMonthToCopy, transactionTotals } from './monthly';
+import {
+  chartTicks,
+  defaultFrequency,
+  emptyTargetForm,
+  FREQUENCIES,
+  formatMoney,
+  frequencyLabel,
+  groupTargets,
+  newPaymentForm,
+  paymentFormToRequest,
+  paymentToForm,
+  TARGET_KINDS,
+  targetChartSeries,
+  targetFormToRequest,
+  targetProgress,
+  targetsSummary,
+  targetToForm,
+} from './targets';
 
 // Runs shared-cases.json, the input → output cases utility-hub-ui runs too
 // (src/domains/finance/utils/shared-cases.test.js), so the two ports can't drift.
@@ -35,8 +53,22 @@ const IMPLEMENTATIONS: Record<string, Fn> = {
   copyResultMessage,
   transactionTotals,
   financeHomeSummary,
+  targetProgress,
+  groupTargets,
+  targetsSummary,
+  targetChartSeries,
+  targetFormToRequest,
+  paymentFormToRequest,
+  formatMoney,
+  frequencyLabel,
+  chartTicks,
+  defaultFrequency,
+  emptyTargetForm,
+  newPaymentForm,
+  paymentToForm,
+  targetToForm,
 } as unknown as Record<string, Fn>;
-const CONSTANTS: Record<string, unknown> = { ASSET_TYPES, MONTH_LABELS, PRIOR_YEAR_ENDING_BALANCES };
+const CONSTANTS: Record<string, unknown> = { ASSET_TYPES, MONTH_LABELS, PRIOR_YEAR_ENDING_BALANCES, TARGET_KINDS, FREQUENCIES };
 
 interface Case {
   fn: string;

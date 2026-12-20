@@ -5,6 +5,10 @@ import type {
   BalanceCopyResult,
   IncomeSource,
   NetWorthEntry,
+  Target,
+  TargetPayment,
+  TargetPaymentRequest,
+  TargetRequest,
   Transaction,
   TransactionType,
 } from './types';
@@ -148,6 +152,67 @@ export function deleteIncomeSource(id: number) {
   return requestMaybeJson(`${BASE}/income-sources/${id}`, {
     method: 'DELETE',
     errorMessage: 'Failed to delete income source',
+    includeErrorDetail: true,
+  });
+}
+
+// ── Targets (debts, contribution limits, bills) ──
+
+/** Every target with its payments, newest payment first. */
+export function getTargets() {
+  return requestJson<Target[]>(`${BASE}/targets`, { errorMessage: 'Failed to fetch targets' });
+}
+
+export function createTarget(fields: TargetRequest) {
+  return requestJson<Target>(`${BASE}/targets`, {
+    method: 'POST',
+    body: fields,
+    errorMessage: 'Failed to create target',
+    includeErrorDetail: true,
+  });
+}
+
+/** Replaces the target's fields; its payments are kept. */
+export function updateTarget(id: number, fields: TargetRequest) {
+  return requestJson<Target>(`${BASE}/targets/${id}`, {
+    method: 'PUT',
+    body: fields,
+    errorMessage: 'Failed to update target',
+    includeErrorDetail: true,
+  });
+}
+
+/** Deletes the target and every payment logged against it. */
+export function deleteTarget(id: number) {
+  return requestMaybeJson(`${BASE}/targets/${id}`, {
+    method: 'DELETE',
+    errorMessage: 'Failed to delete target',
+    includeErrorDetail: true,
+  });
+}
+
+export function addTargetPayment(targetId: number, payment: TargetPaymentRequest) {
+  return requestJson<TargetPayment>(`${BASE}/targets/${targetId}/payments`, {
+    method: 'POST',
+    body: payment,
+    errorMessage: 'Failed to log payment',
+    includeErrorDetail: true,
+  });
+}
+
+export function updateTargetPayment(targetId: number, paymentId: number, payment: TargetPaymentRequest) {
+  return requestJson<TargetPayment>(`${BASE}/targets/${targetId}/payments/${paymentId}`, {
+    method: 'PUT',
+    body: payment,
+    errorMessage: 'Failed to update payment',
+    includeErrorDetail: true,
+  });
+}
+
+export function deleteTargetPayment(targetId: number, paymentId: number) {
+  return requestMaybeJson(`${BASE}/targets/${targetId}/payments/${paymentId}`, {
+    method: 'DELETE',
+    errorMessage: 'Failed to delete payment',
     includeErrorDetail: true,
   });
 }

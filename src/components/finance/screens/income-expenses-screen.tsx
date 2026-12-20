@@ -3,6 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { Alert, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
+import { ColorTile } from '@/components/finance/color-tile';
 import { FinanceSwitcher } from '@/components/finance/finance-switcher';
 import { ScreenScrollView } from '@/components/ui/screen-scroll-view';
 import { accents, colors, financeSurfaces, radius, spacing, tabularNums, type } from '@/constants/theme';
@@ -22,17 +23,6 @@ const FILTERS: { key: PaidFilter; label: string }[] = [
   { key: 'PAID', label: 'Paid' },
   { key: 'UNPAID', label: 'Unpaid' },
 ];
-
-function Tile({ label, value, color }: { label: string; value: number; color: string }) {
-  return (
-    <View style={[styles.tile, { backgroundImage: `linear-gradient(135deg, ${color} 0%, ${color}dd 100%)` }]} accessible accessibilityLabel={`${label}: ${fmt(value)}`}>
-      <Text style={styles.tileLabel}>{label.toUpperCase()}</Text>
-      <Text style={[styles.tileValue, tabularNums]} numberOfLines={1} adjustsFontSizeToFit>
-        {fmt(value)}
-      </Text>
-    </View>
-  );
-}
 
 function TransactionRow({ t, first, onTogglePaid, busy }: { t: Transaction; first: boolean; onTogglePaid: () => void; busy: boolean }) {
   const income = t.transactionType === 'INCOME';
@@ -157,12 +147,12 @@ export default function IncomeExpenses() {
           <>
             <View style={[styles.tiles, wide && styles.tileRow]}>
               <View style={[styles.tileRow, wide && styles.flex]}>
-                <Tile label="Total Income" value={totals.income} color={financeSurfaces.tile.income} />
-                <Tile label="Total Expenses" value={totals.expenses} color={financeSurfaces.tile.expense} />
+                <ColorTile label="Total Income" value={totals.income} color={financeSurfaces.tile.income} />
+                <ColorTile label="Total Expenses" value={totals.expenses} color={financeSurfaces.tile.expense} />
               </View>
               <View style={[styles.tileRow, wide && styles.flex]}>
-                <Tile label="Net Cash Flow" value={totals.netCashFlow} color={positive ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
-                <Tile label="Net Income" value={totals.netIncome} color={positive ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
+                <ColorTile label="Net Cash Flow" value={totals.netCashFlow} color={positive ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
+                <ColorTile label="Net Income" value={totals.netIncome} color={positive ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
               </View>
             </View>
 
@@ -228,9 +218,6 @@ const styles = StyleSheet.create({
   stack: { gap: spacing.lg },
   columns: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg },
   tileRow: { flexDirection: 'row', gap: spacing.sm },
-  tile: { flex: 1, padding: spacing.md, borderRadius: radius.lg, borderCurve: 'continuous', alignItems: 'center', gap: 2 },
-  tileLabel: { color: financeSurfaces.onTile.secondary, fontSize: 10, fontWeight: '600', letterSpacing: 0.6 },
-  tileValue: { color: financeSurfaces.onTile.primary, fontSize: 20, fontWeight: '700' },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.xs },
   addButton: { padding: 2 },
   sectionTitle: { fontSize: 13, fontWeight: '700', letterSpacing: 0.8 },

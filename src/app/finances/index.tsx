@@ -4,15 +4,17 @@ import { SECTION_KEYS, type SectionKey } from '@/components/finance/finance-swit
 import Dashboard from '@/components/finance/screens/dashboard-screen';
 import IncomeExpenses from '@/components/finance/screens/income-expenses-screen';
 import IncomeHistory from '@/components/finance/screens/income-history-screen';
+import Targets from '@/components/finance/screens/targets-screen';
 
 const TITLES: Record<SectionKey, string> = {
   dashboard: 'Finances',
   expenses: 'Income & Expenses',
   history: 'Income History',
+  targets: 'Targets',
 };
 
 /**
- * Finances root. Dashboard / Expenses / History are one screen whose content swaps on `?section=`
+ * Finances root. Dashboard / Expenses / History / Targets are one screen whose content swaps on `?section=`
  * (set by the segmented control), so switching never pushes or pops (no "Back" animation).
  */
 export default function Finances() {
@@ -22,7 +24,15 @@ export default function Finances() {
   return (
     <>
       <Stack.Screen options={{ title: TITLES[key] }} />
-      {key === 'dashboard' ? <Dashboard /> : key === 'expenses' ? <IncomeExpenses /> : <IncomeHistory />}
+      {key === 'dashboard' ? (
+        <Dashboard />
+      ) : key === 'expenses' ? (
+        <IncomeExpenses />
+      ) : key === 'history' ? (
+        <IncomeHistory />
+      ) : (
+        <Targets />
+      )}
     </>
   );
 }

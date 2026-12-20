@@ -67,3 +67,51 @@ export interface BalanceCopyResult {
   /** Balances created; accounts already in `toDate` are skipped. */
   copied: number;
 }
+
+/** What a target tracks. It changes only the wording, not the maths. */
+export type TargetKind = 'PAYMENT' | 'CONTRIBUTION';
+
+/** How often a target is paid; null for no schedule. */
+export type TargetFrequency = 'MONTHLY' | 'QUARTERLY' | 'SEMIANNUAL' | 'ANNUAL';
+
+export interface TargetPayment {
+  id: number;
+  /** `YYYY-MM-DD` */
+  paidOn: string;
+  amount: number;
+  note: string | null;
+}
+
+/** A payment (financing, a tax bill) or contribution limit, with its payments newest first. */
+export interface Target {
+  id: number;
+  name: string;
+  kind: TargetKind;
+  frequency: TargetFrequency | null;
+  targetAmount: number;
+  /** `YYYY-MM-DD`; when progress starts counting, for the pace line. */
+  startDate: string | null;
+  /** `YYYY-MM-DD`; end date, deadline or due date. */
+  dueDate: string | null;
+  notes: string | null;
+  createdAt: string;
+  payments: TargetPayment[];
+}
+
+/** The body of POST / PUT /api/finance/targets. */
+export interface TargetRequest {
+  name: string;
+  kind: TargetKind;
+  frequency: TargetFrequency | null;
+  targetAmount: number;
+  startDate: string | null;
+  dueDate: string | null;
+  notes: string | null;
+}
+
+/** The body of POST / PUT /api/finance/targets/{id}/payments. */
+export interface TargetPaymentRequest {
+  paidOn: string;
+  amount: number;
+  note: string | null;
+}

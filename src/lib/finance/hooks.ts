@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as api from './api';
-import { ACCOUNTS_KEY, INCOME_SOURCES_KEY, NET_WORTH_HISTORY_KEY, TRANSACTIONS_KEY } from './queryKeys';
+import { ACCOUNTS_KEY, INCOME_SOURCES_KEY, NET_WORTH_HISTORY_KEY, TARGETS_KEY, TRANSACTIONS_KEY } from './queryKeys';
+import type { TargetPaymentRequest, TargetRequest } from './types';
 
 export function useNetWorthHistory() {
   return useQuery({ queryKey: NET_WORTH_HISTORY_KEY, queryFn: api.getNetWorthHistory });
@@ -17,6 +18,10 @@ export function useIncomeSources() {
 
 export function useAccounts() {
   return useQuery({ queryKey: ACCOUNTS_KEY, queryFn: api.getAccounts });
+}
+
+export function useTargets() {
+  return useQuery({ queryKey: TARGETS_KEY, queryFn: api.getTargets });
 }
 
 // ── Mutations (each refetches what it changes, like the web's invalidateQueries) ──
@@ -80,3 +85,25 @@ export const useSaveIncomeSource = () =>
 
 export const useDeleteIncomeSource = () =>
   useInvalidating((id: number) => api.deleteIncomeSource(id), [INCOME_SOURCES_KEY]);
+
+// Targets never touch net worth, balances or expenses: only their own list is refetched.
+export const useSaveTarget = () =>
+  useInvalidating(
+    ({ id, fields }: { id?: number; fields: TargetRequest }) => (id ? api.updateTarget(id, fields) : api.createTarget(fields)),
+    [TARGETS_KEY],
+  );
+
+export const useDeleteTarget = () => useInvalidating((id: number) => api.deleteTarget(id), [TARGETS_KEY]);
+
+export const useSaveTargetPayment = () =>
+  useInvalidating(
+    ({ targetId, paymentId, payment }: { targetId: number; paymentId?: number; payment: TargetPaymentRequest }) =>
+      paymentId ? api.updateTargetPayment(targetId, paymentId, payment) : api.addTargetPayment(targetId, payment),
+    [TARGETS_KEY],
+  );
+
+export const useDeleteTargetPayment = () =>
+  useInvalidating(
+    ({ targetId, paymentId }: { targetId: number; paymentId: number }) => api.deleteTargetPayment(targetId, paymentId),
+    [TARGETS_KEY],
+  );

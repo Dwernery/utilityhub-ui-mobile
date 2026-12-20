@@ -11,13 +11,14 @@ const SECTIONS = [
   { label: 'Dashboard', key: 'dashboard' },
   { label: 'Expenses', key: 'expenses' },
   { label: 'History', key: 'history' },
+  { label: 'Targets', key: 'targets' },
 ] as const;
 
 export type FinanceSection = (typeof SECTIONS)[number]['label'];
 export type SectionKey = (typeof SECTIONS)[number]['key'];
 export const SECTION_KEYS = SECTIONS.map((s) => s.key);
 
-/** The web's Dashboard / Income & Expenses / Income History tabs as a segmented control. */
+/** The web's Dashboard / Income & Expenses / Income History / Targets tabs as a segmented control. */
 export function FinanceSwitcher({ current }: { current: FinanceSection }) {
   return (
     <View style={styles.container}>
