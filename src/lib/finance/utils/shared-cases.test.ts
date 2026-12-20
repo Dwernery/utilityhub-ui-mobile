@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
+import { accountYearHistory, chartStep, compactMoney, yearAccountChanges } from './accountChanges';
 import { addableAccounts, assetTypeOptions, groupAccounts } from './accounts';
 import { parseMoney } from './currency';
 import { financeHomeSummary } from './homeSummary';
@@ -48,6 +49,10 @@ const IMPLEMENTATIONS: Record<string, Fn> = {
   getYearMetrics,
   getYearStats,
   buildMonthlyRows,
+  yearAccountChanges,
+  accountYearHistory,
+  compactMoney,
+  chartStep,
   monthAccounts,
   previousMonthToCopy,
   copyResultMessage,

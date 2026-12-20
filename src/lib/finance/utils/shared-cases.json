@@ -3721,6 +3721,555 @@
         "amount": "2400",
         "note": ""
       }
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "compares last December with the latest complete month; new and closed accounts",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        2026
+      ],
+      "expected": {
+        "from": "Dec 2025",
+        "to": "Oct 2026",
+        "partial": false,
+        "assets": {
+          "accounts": [
+            {
+              "accountId": 2,
+              "accountName": "Brokerage",
+              "accountType": "Investments",
+              "category": "ASSET",
+              "balance": 25000,
+              "change": 4000,
+              "changePercent": 19.047619,
+              "status": null
+            },
+            {
+              "accountId": 3,
+              "accountName": "Old Savings",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 0,
+              "change": -1000,
+              "changePercent": -100,
+              "status": "closed"
+            },
+            {
+              "accountId": 1,
+              "accountName": "Checking",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 6000,
+              "change": 800,
+              "changePercent": 15.384615,
+              "status": null
+            },
+            {
+              "accountId": 5,
+              "accountName": "Crypto",
+              "accountType": "Crypto",
+              "category": "ASSET",
+              "balance": 0,
+              "change": 0,
+              "changePercent": null,
+              "status": "new"
+            }
+          ],
+          "total": {
+            "balance": 31000,
+            "change": 3800,
+            "changePercent": 13.970588
+          }
+        },
+        "liabilities": {
+          "accounts": [
+            {
+              "accountId": 4,
+              "accountName": "Visa",
+              "accountType": "Credit Card",
+              "category": "LIABILITY",
+              "balance": 1000,
+              "change": -200,
+              "changePercent": -16.666667,
+              "status": null
+            }
+          ],
+          "total": {
+            "balance": 1000,
+            "change": -200,
+            "changePercent": -16.666667
+          }
+        },
+        "netWorth": {
+          "balance": 30000,
+          "change": 4000,
+          "changePercent": 15.384615
+        }
+      }
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "no account balances last year: starts from the first month that has them",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        2025
+      ],
+      "expected": {
+        "from": "Nov 2025",
+        "to": "Dec 2025",
+        "partial": true,
+        "assets": {
+          "accounts": [
+            {
+              "accountId": 2,
+              "accountName": "Brokerage",
+              "accountType": "Investments",
+              "category": "ASSET",
+              "balance": 21000,
+              "change": 1000,
+              "changePercent": 5,
+              "status": null
+            },
+            {
+              "accountId": 1,
+              "accountName": "Checking",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 5200,
+              "change": 200,
+              "changePercent": 4,
+              "status": null
+            },
+            {
+              "accountId": 3,
+              "accountName": "Old Savings",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 1000,
+              "change": 0,
+              "changePercent": 0,
+              "status": null
+            }
+          ],
+          "total": {
+            "balance": 27200,
+            "change": 1200,
+            "changePercent": 4.615385
+          }
+        },
+        "liabilities": {
+          "accounts": [
+            {
+              "accountId": 4,
+              "accountName": "Visa",
+              "accountType": "Credit Card",
+              "category": "LIABILITY",
+              "balance": 1200,
+              "change": -300,
+              "changePercent": -20,
+              "status": null
+            }
+          ],
+          "total": {
+            "balance": 1200,
+            "change": -300,
+            "changePercent": -20
+          }
+        },
+        "netWorth": {
+          "balance": 26000,
+          "change": 1500,
+          "changePercent": 6.122449
+        }
+      }
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "totals only, no account balances",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        2022
+      ],
+      "expected": null
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "last year has totals only, and a single month has nothing to compare with",
+      "args": [
+        [
+          {
+            "date": "2022-12-01",
+            "netWorth": 900,
+            "source": "historical",
+            "accounts": null
+          },
+          {
+            "date": "2023-03-01",
+            "netWorth": 1000,
+            "source": "account-based",
+            "accounts": [
+              {
+                "accountId": 1,
+                "accountName": "Checking",
+                "accountType": "Cash & Savings",
+                "category": "ASSET",
+                "balance": 1000
+              }
+            ]
+          }
+        ],
+        2023
+      ],
+      "expected": {
+        "from": "Mar 2023",
+        "to": "Mar 2023",
+        "partial": true,
+        "assets": {
+          "accounts": [
+            {
+              "accountId": 1,
+              "accountName": "Checking",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 1000,
+              "change": null,
+              "changePercent": null,
+              "status": null
+            }
+          ],
+          "total": {
+            "balance": 1000,
+            "change": null,
+            "changePercent": null
+          }
+        },
+        "liabilities": {
+          "accounts": [],
+          "total": {
+            "balance": 0,
+            "change": null,
+            "changePercent": null
+          }
+        },
+        "netWorth": {
+          "balance": 1000,
+          "change": null,
+          "changePercent": null
+        }
+      }
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "rising from below zero is a positive percentage; from zero has none",
+      "args": [
+        [
+          {
+            "date": "2024-12-01",
+            "netWorth": -100,
+            "source": "account-based",
+            "accounts": [
+              {
+                "accountId": 1,
+                "accountName": "Checking",
+                "accountType": "Cash & Savings",
+                "category": "ASSET",
+                "balance": -100
+              },
+              {
+                "accountId": 2,
+                "accountName": "Savings",
+                "accountType": "Cash & Savings",
+                "category": "ASSET",
+                "balance": 0
+              }
+            ]
+          },
+          {
+            "date": "2025-12-01",
+            "netWorth": 150,
+            "source": "account-based",
+            "accounts": [
+              {
+                "accountId": 1,
+                "accountName": "Checking",
+                "accountType": "Cash & Savings",
+                "category": "ASSET",
+                "balance": 100
+              },
+              {
+                "accountId": 2,
+                "accountName": "Savings",
+                "accountType": "Cash & Savings",
+                "category": "ASSET",
+                "balance": 50
+              }
+            ]
+          }
+        ],
+        2025
+      ],
+      "expected": {
+        "from": "Dec 2024",
+        "to": "Dec 2025",
+        "partial": false,
+        "assets": {
+          "accounts": [
+            {
+              "accountId": 1,
+              "accountName": "Checking",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 100,
+              "change": 200,
+              "changePercent": 200,
+              "status": null
+            },
+            {
+              "accountId": 2,
+              "accountName": "Savings",
+              "accountType": "Cash & Savings",
+              "category": "ASSET",
+              "balance": 50,
+              "change": 50,
+              "changePercent": null,
+              "status": null
+            }
+          ],
+          "total": {
+            "balance": 150,
+            "change": 250,
+            "changePercent": 250
+          }
+        },
+        "liabilities": {
+          "accounts": [],
+          "total": {
+            "balance": 0,
+            "change": 0,
+            "changePercent": null
+          }
+        },
+        "netWorth": {
+          "balance": 150,
+          "change": 250,
+          "changePercent": 250
+        }
+      }
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "only the current month",
+      "args": [
+        [
+          {
+            "date": "2026-11-01",
+            "netWorth": 5,
+            "source": "account-based",
+            "accounts": [
+              {
+                "accountId": 1,
+                "accountName": "Checking",
+                "accountType": "Cash & Savings",
+                "category": "ASSET",
+                "balance": 5
+              }
+            ]
+          }
+        ],
+        2026
+      ],
+      "expected": null
+    },
+    {
+      "fn": "yearAccountChanges",
+      "note": "no history",
+      "args": [[], 2026],
+      "expected": null
+    },
+    {
+      "fn": "accountYearHistory",
+      "note": "January compares with last December; a gap month has no change",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        2,
+        2026
+      ],
+      "expected": {
+        "accountName": "Brokerage",
+        "accountType": "Investments",
+        "category": "ASSET",
+        "months": [
+          {
+            "key": "2026-01",
+            "month": "January",
+            "balance": 21500,
+            "change": 500,
+            "changePercent": 2.380952
+          },
+          {
+            "key": "2026-02",
+            "month": "February",
+            "balance": 22500,
+            "change": 1000,
+            "changePercent": 4.651163
+          },
+          {
+            "key": "2026-04",
+            "month": "April",
+            "balance": 23000,
+            "change": null,
+            "changePercent": null
+          },
+          {
+            "key": "2026-10",
+            "month": "October",
+            "balance": 25000,
+            "change": null,
+            "changePercent": null
+          }
+        ]
+      }
+    },
+    {
+      "fn": "accountYearHistory",
+      "note": "an account opened mid-year starts with no change",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        5,
+        2026
+      ],
+      "expected": {
+        "accountName": "Crypto",
+        "accountType": "Crypto",
+        "category": "ASSET",
+        "months": [
+          {
+            "key": "2026-04",
+            "month": "April",
+            "balance": 500,
+            "change": null,
+            "changePercent": null
+          },
+          {
+            "key": "2026-10",
+            "month": "October",
+            "balance": 0,
+            "change": null,
+            "changePercent": null
+          }
+        ]
+      }
+    },
+    {
+      "fn": "accountYearHistory",
+      "note": "the current month is left out",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        1,
+        2026
+      ],
+      "expected": {
+        "accountName": "Checking",
+        "accountType": "Cash & Savings",
+        "category": "ASSET",
+        "months": [
+          {
+            "key": "2026-01",
+            "month": "January",
+            "balance": 5100,
+            "change": -100,
+            "changePercent": -1.923077
+          },
+          {
+            "key": "2026-02",
+            "month": "February",
+            "balance": 5300,
+            "change": 200,
+            "changePercent": 3.921569
+          },
+          {
+            "key": "2026-04",
+            "month": "April",
+            "balance": 5000,
+            "change": null,
+            "changePercent": null
+          },
+          {
+            "key": "2026-10",
+            "month": "October",
+            "balance": 6000,
+            "change": null,
+            "changePercent": null
+          }
+        ]
+      }
+    },
+    {
+      "fn": "accountYearHistory",
+      "note": "no balance that year",
+      "args": [
+        {
+          "$fixture": "history"
+        },
+        3,
+        2026
+      ],
+      "expected": null
+    },
+    {
+      "fn": "compactMoney",
+      "note": "under a thousand",
+      "args": [540.4],
+      "expected": "$540"
+    },
+    {
+      "fn": "compactMoney",
+      "note": "thousands",
+      "args": [52447.74],
+      "expected": "$52.4k"
+    },
+    {
+      "fn": "compactMoney",
+      "note": "millions",
+      "args": [1250000],
+      "expected": "$1.3M"
+    },
+    {
+      "fn": "compactMoney",
+      "note": "negative",
+      "args": [-4467.39],
+      "expected": "-$4.5k"
+    },
+    {
+      "fn": "chartStep",
+      "note": "small range",
+      "args": [[540, 5008]],
+      "expected": 2000
+    },
+    {
+      "fn": "chartStep",
+      "note": "large range",
+      "args": [[255117, 289042]],
+      "expected": 10000
+    },
+    {
+      "fn": "chartStep",
+      "note": "one value",
+      "args": [[640000]],
+      "expected": 200000
     }
   ]
 }

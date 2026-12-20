@@ -2,6 +2,7 @@ import { router, Stack } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
+import { AccountChangesList, BreakdownSwitch, type BreakdownView } from '@/components/finance/account-changes';
 import { HeroCard, MonthlyList } from '@/components/finance/dashboard-parts';
 import { FinanceSwitcher, YearSegments } from '@/components/finance/finance-switcher';
 import { Card } from '@/components/ui/card';
@@ -11,6 +12,7 @@ import { accentHex, accents, colors, spacing, type } from '@/constants/theme';
 import { useIsWide } from '@/hooks/use-is-wide';
 import { useLayoutKey } from '@/hooks/use-layout-key';
 import { useNetWorthHistory } from '@/lib/finance/hooks';
+import { yearAccountChanges } from '@/lib/finance/utils/accountChanges';
 import { Currencyformatter } from '@/lib/finance/utils/currency';
 import { getMonthlyChartData, getYears } from '@/lib/finance/utils/metrics';
 import { Skeleton, SkeletonCard, SkeletonListGroup } from '@/components/ui/skeleton';
@@ -27,6 +29,7 @@ export default function Dashboard() {
   const layoutKey = useLayoutKey();
   const years = useMemo(() => getYears(history), [history]);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
+  const [view, setView] = useState<BreakdownView>('Months');
   const year = selectedYear ?? years.at(-1) ?? null;
 
   const chart = useMemo(
@@ -46,6 +49,7 @@ export default function Dashboard() {
     />
   );
   const rows = useMemo(() => (year ? buildMonthlyRows(history, year) : []), [history, year]);
+  const accountChanges = useMemo(() => (year ? yearAccountChanges(history, year) : null), [history, year]);
 
   return (
     <>
@@ -85,18 +89,23 @@ export default function Dashboard() {
           <YearSegments years={years} selected={year} onSelect={setSelectedYear} />
           {/* Wide: summary + chart on the left, month list on the right (the web's desktop layout).
               Both columns end flush: the month list is always 12 rows, the summary always shows its
-              details (no toggle), and the chart fills what's left. Nothing changes height, so
-              rotating or unfolding lays out the same as opening the screen fresh. */}
+              details (no toggle), and the chart fills what's left. Only switching to Accounts changes
+              the height, so rotating or unfolding lays out the same as opening the screen fresh. */}
           <View style={wide ? [styles.columns, styles.stretch] : styles.stack}>
             <View style={[styles.stack, wide && styles.mainCol]}>
               <HeroCard history={history} year={year} alwaysOpen={wide} />
               <Card style={wide && styles.grow}>{chartView(wide ? 'fill' : CHART_HEIGHT)}</Card>
             </View>
-            <View style={wide ? styles.sideCol : undefined}>
-              <MonthlyList
-                rows={rows}
-                onOpen={(m) => router.push({ pathname: '/finances/month/[key]', params: { key: m.key } })}
-              />
+            <View style={[styles.stack, wide && styles.sideCol]}>
+              <BreakdownSwitch view={view} onChange={setView} />
+              {view === 'Months' ? (
+                <MonthlyList
+                  rows={rows}
+                  onOpen={(m) => router.push({ pathname: '/finances/month/[key]', params: { key: m.key } })}
+                />
+              ) : (
+                <AccountChangesList data={accountChanges} year={year} />
+              )}
             </View>
           </View>
         </>
