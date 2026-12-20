@@ -75,6 +75,10 @@ attempt() {
 
   [[ -d ios ]] || npx expo prebuild --platform ios || return 1
 
+  local build_log
+  build_log=$(mktemp)
+  trap "rm -f '$build_log'" EXIT # zsh: runs when this function returns
+
   xcodebuild \
     -workspace ios/ProjectSHIELD.xcworkspace \
     -scheme ProjectSHIELD \
@@ -84,7 +88,12 @@ attempt() {
     -allowProvisioningUpdates \
     -allowProvisioningDeviceRegistration \
     -quiet \
-    build || return 1
+    build 2>&1 | tee "$build_log"
+  if (( pipestatus[1] != 0 )); then
+    # Signed out of Xcode: no profile can be made, so retrying is pointless.
+    grep -q "No Accounts" "$build_log" && return 2
+    return 1
+  fi
 
   xcrun devicectl device install app \
     --device "$device" \
@@ -96,10 +105,16 @@ attempt() {
 
 drop_cached_profiles
 for i in $(seq 1 "$ATTEMPTS"); do
-  if attempt; then
-    notify "Reinstalled on your iPhone; signing renewed for 7 days."
-    exit 0
-  fi
+  attempt
+  case $? in
+    0)
+      notify "Reinstalled on your iPhone; signing renewed for 7 days."
+      exit 0 ;;
+    2)
+      echo "Xcode is signed out of your Apple ID. Sign in (Xcode → Settings → Accounts), then run npm run ios:device." >&2
+      notify "Xcode is signed out. Sign in under Xcode → Settings → Accounts, then run npm run ios:device."
+      exit 1 ;;
+  esac
   if (( i < ATTEMPTS )); then
     echo "Attempt $i/$ATTEMPTS failed; retrying in ${RETRY_DELAY}s." >&2
     sleep "$RETRY_DELAY"
