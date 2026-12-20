@@ -3358,27 +3358,27 @@
       "expected": [
         {
           "day": 0,
-          "label": "Jan 26"
+          "label": "Jan '26"
         },
         {
           "day": 73,
-          "label": "Mar 26"
+          "label": "Mar '26"
         },
         {
           "day": 146,
-          "label": "May 26"
+          "label": "May '26"
         },
         {
           "day": 218,
-          "label": "Aug 26"
+          "label": "Aug '26"
         },
         {
           "day": 291,
-          "label": "Oct 26"
+          "label": "Oct '26"
         },
         {
           "day": 364,
-          "label": "Dec 26"
+          "label": "Dec '26"
         }
       ]
     },
@@ -3420,19 +3420,19 @@
       "expected": [
         {
           "day": 0,
-          "label": "Dec 26"
+          "label": "Dec '26"
         },
         {
           "day": 40,
-          "label": "Jan 27"
+          "label": "Jan '27"
         },
         {
           "day": 80,
-          "label": "Mar 27"
+          "label": "Mar '27"
         },
         {
           "day": 120,
-          "label": "Apr 27"
+          "label": "Apr '27"
         }
       ]
     },
@@ -3458,15 +3458,15 @@
       "expected": [
         {
           "day": 0,
-          "label": "Jan 26"
+          "label": "Jan '26"
         },
         {
           "day": 182,
-          "label": "Jul 26"
+          "label": "Jul '26"
         },
         {
           "day": 364,
-          "label": "Dec 26"
+          "label": "Dec '26"
         }
       ]
     },

@@ -228,17 +228,19 @@ const addDays = (iso: string, days: number) => {
 };
 
 /**
- * The chart's x-axis: up to `max` evenly spaced { day, label }. Labels are months ("Jan 27") over
+ * The chart's x-axis: up to `max` evenly spaced { day, label }. Labels are months ("Jan '27") over
  * more than 3 months, days ("Jan 5") otherwise, and never repeat.
  */
 export function chartTicks(origin: string, lastDay: number, max: number) {
   const long = lastDay > 90;
   const count = Math.max(2, Math.min(max, lastDay + 1, long ? Math.floor(lastDay / 31) + 1 : max));
-  const format: Intl.DateTimeFormatOptions = long ? { month: 'short', year: '2-digit' } : { month: 'short', day: 'numeric' };
   const ticks: { day: number; label: string }[] = [];
   for (let i = 0; i < count; i += 1) {
     const day = Math.round((i * lastDay) / (count - 1));
-    const label = parseLocalDate(addDays(origin, day))!.toLocaleDateString('en-US', format);
+    const date = parseLocalDate(addDays(origin, day))!;
+    const label = long
+      ? `${date.toLocaleDateString('en-US', { month: 'short' })} '${String(date.getFullYear()).slice(2)}`
+      : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     if (!ticks.some((t) => t.label === label)) ticks.push({ day, label });
   }
   return ticks;
