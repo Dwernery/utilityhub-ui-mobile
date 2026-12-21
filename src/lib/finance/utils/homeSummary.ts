@@ -15,6 +15,8 @@ export interface FinanceHomeSummary {
   percentChange: number;
   /** netWorth + unpaid income − unpaid expenses */
   projectedNetWorth: number;
+  /** projectedNetWorth vs. the last complete month: the whole month's change, not just what's unpaid */
+  projectedDollarChange: number;
   projectedPercentChange: number;
   /** Non-liability accounts in the latest snapshot vs. the calendar month before it */
   accountChanges: AccountChange[];
@@ -53,7 +55,7 @@ export function financeHomeSummary(
 
   const headline = latestEntry ?? upToNow.at(-1) ?? null;
   if (!headline) {
-    return { netWorth: 0, dollarChange: 0, percentChange: 0, projectedNetWorth: 0, projectedPercentChange: 0, accountChanges };
+    return { netWorth: 0, dollarChange: 0, percentChange: 0, projectedNetWorth: 0, projectedDollarChange: 0, projectedPercentChange: 0, accountChanges };
   }
 
   const netWorth = headline.netWorth;
@@ -70,9 +72,12 @@ export function financeHomeSummary(
     else if (t.transactionType === 'EXPENSE') unpaidExpenses += t.amount;
   }
   const projectedNetWorth = netWorth + unpaidIncome - unpaidExpenses;
-  const projectedPercentChange = netWorth !== 0 ? ((projectedNetWorth - netWorth) / netWorth) * 100 : 0;
+  const lastComplete = upToNow.filter((e) => e.date.slice(0, 7) < thisMonth).at(-1);
+  const projectedFrom = (lastComplete ?? headline).netWorth;
+  const projectedDollarChange = projectedNetWorth - projectedFrom;
+  const projectedPercentChange = projectedFrom !== 0 ? (projectedDollarChange / projectedFrom) * 100 : 0;
 
-  return { netWorth, dollarChange, percentChange, projectedNetWorth, projectedPercentChange, accountChanges };
+  return { netWorth, dollarChange, percentChange, projectedNetWorth, projectedDollarChange, projectedPercentChange, accountChanges };
 }
 
 /** Whole-dollar currency (the web's phone-width format). */

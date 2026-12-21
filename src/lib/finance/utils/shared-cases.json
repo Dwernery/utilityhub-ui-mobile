@@ -1775,7 +1775,8 @@
         "dollarChange": -21000,
         "percentChange": -80.769231,
         "projectedNetWorth": 5939.01,
-        "projectedPercentChange": 18.7802,
+        "projectedDollarChange": -24060.99,
+        "projectedPercentChange": -80.2033,
         "accountChanges": [
           {
             "accountId": 1,
@@ -1803,6 +1804,7 @@
         "dollarChange": 0,
         "percentChange": 0,
         "projectedNetWorth": 0,
+        "projectedDollarChange": 0,
         "projectedPercentChange": 0,
         "accountChanges": []
       }
@@ -4448,6 +4450,7 @@
         "dollarChange": 0,
         "percentChange": 0,
         "projectedNetWorth": 4000,
+        "projectedDollarChange": 0,
         "projectedPercentChange": 0,
         "accountChanges": []
       }

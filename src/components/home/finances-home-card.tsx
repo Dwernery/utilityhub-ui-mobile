@@ -73,7 +73,7 @@ function MetricRowSkeleton() {
 
 /** Current and Projected rows. Projected waits for transactions and shows dashes if they failed. */
 function Summary({ s, fmt, projected }: { s: FinanceHomeSummary; fmt: Fmt; projected: 'pending' | 'failed' | 'ready' }) {
-  const projectedDelta = s.projectedNetWorth - s.netWorth;
+  const projectedDelta = s.projectedDollarChange;
   return (
     <>
       <SectionLabel icon="calendar">Current</SectionLabel>
