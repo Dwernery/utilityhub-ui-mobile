@@ -1782,7 +1782,8 @@
             "change": 100,
             "percentChange": 1.666667
           }
-        ]
+        ],
+        "currentLabel": "November so far"
       }
     },
     {
@@ -1800,7 +1801,8 @@
         "percentChange": 0,
         "projectedNetWorth": 0,
         "projectedPercentChange": 0,
-        "accountChanges": []
+        "accountChanges": [],
+        "currentLabel": null
       }
     },
     {
@@ -4445,7 +4447,8 @@
         "percentChange": 0,
         "projectedNetWorth": 4000,
         "projectedPercentChange": 0,
-        "accountChanges": []
+        "accountChanges": [],
+        "currentLabel": "December"
       }
     },
     {
