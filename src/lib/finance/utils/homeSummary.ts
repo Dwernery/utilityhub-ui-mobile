@@ -1,6 +1,5 @@
 import type { AccountBalance, NetWorthEntry, Transaction } from '../types';
-import { byDate, isoMonth, isoYear, previousMonthIso } from '../../dates';
-import { MONTH_LABELS } from './metrics';
+import { byDate, isoYear, previousMonthIso } from '../../dates';
 
 
 export interface AccountChange extends AccountBalance {
@@ -11,8 +10,6 @@ export interface AccountChange extends AccountBalance {
 export interface FinanceHomeSummary {
   /** Latest month this year, the current one so far included (before this year has one, last year's latest). */
   netWorth: number;
-  /** The month netWorth is from: "December MTD" for the current month; null with no data. */
-  currentLabel: string | null;
   /** vs. previous year's December snapshot */
   dollarChange: number;
   percentChange: number;
@@ -56,11 +53,10 @@ export function financeHomeSummary(
 
   const headline = latestEntry ?? upToNow.at(-1) ?? null;
   if (!headline) {
-    return { netWorth: 0, dollarChange: 0, percentChange: 0, projectedNetWorth: 0, projectedPercentChange: 0, accountChanges, currentLabel: null };
+    return { netWorth: 0, dollarChange: 0, percentChange: 0, projectedNetWorth: 0, projectedPercentChange: 0, accountChanges };
   }
 
   const netWorth = headline.netWorth;
-  const currentLabel = `${MONTH_LABELS[isoMonth(headline.date) - 1]}${headline.date.slice(0, 7) === thisMonth ? ' MTD' : ''}`;
   const prevYearEnd = [...all].sort(byDate).find((e) => e.date === `${currentYear - 1}-12-01`);
   const prevYearEndNetWorth = prevYearEnd?.netWorth || netWorth;
   const dollarChange = netWorth - prevYearEndNetWorth;
@@ -76,7 +72,7 @@ export function financeHomeSummary(
   const projectedNetWorth = netWorth + unpaidIncome - unpaidExpenses;
   const projectedPercentChange = netWorth !== 0 ? ((projectedNetWorth - netWorth) / netWorth) * 100 : 0;
 
-  return { netWorth, dollarChange, percentChange, projectedNetWorth, projectedPercentChange, accountChanges, currentLabel };
+  return { netWorth, dollarChange, percentChange, projectedNetWorth, projectedPercentChange, accountChanges };
 }
 
 /** Whole-dollar currency (the web's phone-width format). */

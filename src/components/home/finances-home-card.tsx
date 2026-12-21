@@ -76,7 +76,7 @@ function Summary({ s, fmt, projected }: { s: FinanceHomeSummary; fmt: Fmt; proje
   const projectedDelta = s.projectedNetWorth - s.netWorth;
   return (
     <>
-      <SectionLabel icon="calendar">{s.currentLabel ? `Current (${s.currentLabel})` : 'Current'}</SectionLabel>
+      <SectionLabel icon="calendar">Current</SectionLabel>
       <MetricRow
         metrics={[
           { value: fmt.plain(s.netWorth), label: 'Net Worth' },

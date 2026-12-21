@@ -1782,8 +1782,7 @@
             "change": 100,
             "percentChange": 1.666667
           }
-        ],
-        "currentLabel": "November MTD"
+        ]
       }
     },
     {
@@ -1801,8 +1800,7 @@
         "percentChange": 0,
         "projectedNetWorth": 0,
         "projectedPercentChange": 0,
-        "accountChanges": [],
-        "currentLabel": null
+        "accountChanges": []
       }
     },
     {
@@ -4447,8 +4445,7 @@
         "percentChange": 0,
         "projectedNetWorth": 4000,
         "projectedPercentChange": 0,
-        "accountChanges": [],
-        "currentLabel": "December"
+        "accountChanges": []
       }
     },
     {
