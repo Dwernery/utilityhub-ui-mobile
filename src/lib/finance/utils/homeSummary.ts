@@ -1,5 +1,5 @@
 import type { AccountBalance, NetWorthEntry, Transaction } from '../types';
-import { byDate, isoMonth, isoYear, previousMonthIso } from '../../dates';
+import { byDate, isoYear, previousMonthIso } from '../../dates';
 
 
 export interface AccountChange extends AccountBalance {
@@ -8,12 +8,12 @@ export interface AccountChange extends AccountBalance {
 }
 
 export interface FinanceHomeSummary {
-  /** Latest *complete* month this year. */
+  /** Latest month this year, the current one so far included (before this year has one, last year's latest). */
   netWorth: number;
   /** vs. previous year's December snapshot */
   dollarChange: number;
   percentChange: number;
-  /** Latest snapshot + unpaid income − unpaid expenses */
+  /** netWorth + unpaid income − unpaid expenses */
   projectedNetWorth: number;
   projectedPercentChange: number;
   /** Non-liability accounts in the latest snapshot vs. the calendar month before it */
@@ -30,10 +30,9 @@ export function financeHomeSummary(
   const currentYear = now.getFullYear();
   const currentMonth = now.getMonth() + 1;
 
-  const entriesForYear = all.filter((e) => isoYear(e.date) === currentYear).sort(byDate);
-  const fullMonths = entriesForYear.filter((e) => isoMonth(e.date) !== currentMonth);
-  const latestFullMonthEntry = fullMonths.at(-1) ?? null;
-  const latestEntry = entriesForYear.at(-1) ?? null;
+  const thisMonth = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
+  const upToNow = all.filter((e) => e.date.slice(0, 7) <= thisMonth).sort(byDate);
+  const latestEntry = upToNow.filter((e) => isoYear(e.date) === currentYear).at(-1) ?? null;
 
   // Account changes vs. the calendar month directly before the latest snapshot
   let accountChanges: AccountChange[] = [];
@@ -52,11 +51,12 @@ export function financeHomeSummary(
       });
   }
 
-  if (!latestFullMonthEntry) {
+  const headline = latestEntry ?? upToNow.at(-1) ?? null;
+  if (!headline) {
     return { netWorth: 0, dollarChange: 0, percentChange: 0, projectedNetWorth: 0, projectedPercentChange: 0, accountChanges };
   }
 
-  const netWorth = latestFullMonthEntry.netWorth;
+  const netWorth = headline.netWorth;
   const prevYearEnd = [...all].sort(byDate).find((e) => e.date === `${currentYear - 1}-12-01`);
   const prevYearEndNetWorth = prevYearEnd?.netWorth || netWorth;
   const dollarChange = netWorth - prevYearEndNetWorth;
@@ -69,7 +69,7 @@ export function financeHomeSummary(
     if (t.transactionType === 'INCOME') unpaidIncome += t.amount;
     else if (t.transactionType === 'EXPENSE') unpaidExpenses += t.amount;
   }
-  const projectedNetWorth = (latestEntry?.netWorth || netWorth) + unpaidIncome - unpaidExpenses;
+  const projectedNetWorth = netWorth + unpaidIncome - unpaidExpenses;
   const projectedPercentChange = netWorth !== 0 ? ((projectedNetWorth - netWorth) / netWorth) * 100 : 0;
 
   return { netWorth, dollarChange, percentChange, projectedNetWorth, projectedPercentChange, accountChanges };

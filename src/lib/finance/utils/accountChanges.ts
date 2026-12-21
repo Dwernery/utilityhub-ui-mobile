@@ -30,6 +30,8 @@ export interface YearAccountChanges {
   /** "Dec 2025" */
   from: string;
   to: string;
+  /** True when `to` is the current month, so far. */
+  soFar: boolean;
   /** True when account balances don't reach back to the end of last year. */
   partial: boolean;
   assets: AccountChangeSection;
@@ -40,6 +42,7 @@ export interface YearAccountChanges {
 type AccountEntry = NetWorthEntry & { accounts: AccountBalance[] };
 
 const shortMonth = (date: string) => `${MONTH_LABELS[isoMonth(date) - 1].slice(0, 3)} ${isoYear(date)}`;
+const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 const hasAccounts = (entry: NetWorthEntry | undefined): entry is AccountEntry => (entry?.accounts?.length ?? 0) > 0;
 
 /** `before` is null when there's nothing to compare with. */
@@ -51,11 +54,11 @@ const compare = (balance: number, before: number | null): BalanceChange => {
 };
 
 /**
- * Every account's balance and change for `selectedYear`, or null when no complete month that year
- * has account balances (early years hold only totals).
+ * Every account's balance and change for `selectedYear`, or null when no month that year has
+ * account balances (early years hold only totals).
  *
- * Like the net worth card, it compares last year's final month with this year's latest complete
- * month, so the net worth change matches the card's. When last year has no account balances it
+ * Like the net worth card, it compares last year's final month with this year's latest month, the
+ * current one so far included (`soFar`), so the net worth change matches the card's. When last year has no account balances it
  * starts from this year's first month that does, and `partial` is true.
  *
  * An account missing at one end counts as $0 there (status "new" / "closed"). Biggest movers come first.
@@ -66,9 +69,8 @@ export function yearAccountChanges(
   now = new Date(),
 ): YearAccountChanges | null {
   const all = [...(history ?? [])].sort(byDate);
-  const isCurrentMonth = (e: NetWorthEntry) =>
-    isoYear(e.date) === now.getFullYear() && isoMonth(e.date) === now.getMonth() + 1;
-  const months = all.filter((e) => isoYear(e.date) === selectedYear && !isCurrentMonth(e)).filter(hasAccounts);
+  const thisMonth = monthKey(now);
+  const months = all.filter((e) => isoYear(e.date) === selectedYear && e.date.slice(0, 7) <= thisMonth).filter(hasAccounts);
   const end = months.at(-1);
   if (!end) return null;
 
@@ -113,6 +115,7 @@ export function yearAccountChanges(
   return {
     from: shortMonth(start.date),
     to: shortMonth(end.date),
+    soFar: end.date.slice(0, 7) === thisMonth,
     partial,
     assets: section('ASSET'),
     liabilities: section('LIABILITY'),
@@ -124,6 +127,8 @@ export interface AccountMonth extends BalanceChange {
   /** `YYYY-MM` */
   key: string;
   month: string;
+  /** The current month, so far. */
+  soFar: boolean;
 }
 
 export interface AccountYear {
@@ -134,8 +139,9 @@ export interface AccountYear {
 }
 
 /**
- * One account's balance in each complete month of `selectedYear` it has one, each with its change
- * from the month before (null when that month has no balance for it). Null when it has no balance that year.
+ * One account's balance in each month of `selectedYear` it has one (the current month so far included,
+ * marked `soFar`), each with its change from the month before (null when that month has no balance for
+ * it). Null when it has no balance that year.
  */
 export function accountYearHistory(
   history: NetWorthEntry[] | undefined,
@@ -148,8 +154,8 @@ export function accountYearHistory(
     const account = entry.accounts?.find((a) => a.accountId === accountId);
     if (account) balanceOn.set(entry.date, account);
   }
-  const isCurrentMonth = (date: string) => isoYear(date) === now.getFullYear() && isoMonth(date) === now.getMonth() + 1;
-  const dates = [...balanceOn.keys()].filter((date) => isoYear(date) === selectedYear && !isCurrentMonth(date)).sort();
+  const thisMonth = monthKey(now);
+  const dates = [...balanceOn.keys()].filter((date) => isoYear(date) === selectedYear && date.slice(0, 7) <= thisMonth).sort();
   if (dates.length === 0) return null;
 
   const latest = balanceOn.get(dates.at(-1)!)!;
@@ -160,6 +166,7 @@ export function accountYearHistory(
     months: dates.map((date) => ({
       key: date.slice(0, 7),
       month: MONTH_LABELS[isoMonth(date) - 1],
+      soFar: date.slice(0, 7) === thisMonth,
       ...compare(balanceOn.get(date)!.balance, balanceOn.get(previousMonthIso(date))?.balance ?? null),
     })),
   };

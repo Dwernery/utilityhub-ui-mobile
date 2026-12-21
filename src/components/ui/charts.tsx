@@ -19,6 +19,8 @@ export interface SeriesPoint {
   /** Category label, e.g. "Jan" or "2024" */
   label: string;
   value: number;
+  /** A figure still changing (the current month): the line to it is dashed and the bubble says "so far". Last point only. */
+  soFar?: boolean;
 }
 
 interface BaseChartProps {
@@ -105,6 +107,13 @@ export function LineChart({
   const yAt = (v: number) => PAD_TOP + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
 
   const linePath = data.map((d, i) => `${i ? 'L' : 'M'}${xAt(i)},${yAt(d.value)}`).join(' ');
+  // A "so far" last point: the solid line stops a point early and a dashed segment joins it.
+  const dashedLast = data.length > 1 && !!data.at(-1)!.soFar;
+  const solidPath = dashedLast
+    ? data.slice(0, -1).map((d, i) => `${i ? 'L' : 'M'}${xAt(i)},${yAt(d.value)}`).join(' ')
+    : linePath;
+  const n = data.length;
+  const dashPath = dashedLast ? `M${xAt(n - 2)},${yAt(data[n - 2].value)} L${xAt(n - 1)},${yAt(data[n - 1].value)}` : null;
   const areaPath = `${linePath} L${xAt(data.length - 1)},${PAD_TOP + plotH} L${xAt(0)},${PAD_TOP + plotH} Z`;
   const showEveryOther = data.length > 6 && plotW / data.length < 34;
 
@@ -159,7 +168,8 @@ export function LineChart({
                 </LinearGradient>
               </Defs>
               <Path d={areaPath} fill="url(#area)" />
-              <Path d={linePath} stroke={tint} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+              <Path d={solidPath} stroke={tint} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+              {dashPath && <Path d={dashPath} stroke={tint} strokeWidth={2.5} fill="none" strokeDasharray="5 5" />}
               {sel && (
                 <Line x1={xAt(selected!)} x2={xAt(selected!)} y1={PAD_TOP} y2={PAD_TOP + plotH} stroke={tint} strokeOpacity={0.5} strokeWidth={1} />
               )}
@@ -183,7 +193,10 @@ export function LineChart({
                   styles.bubble,
                   { left: Math.max(0, Math.min(plotW - 120, xAt(selected!) - 60)) },
                 ]}>
-                <Text style={[type.caption1, { color: colors.secondaryLabel }]}>{sel.label}</Text>
+                <Text style={[type.caption1, { color: colors.secondaryLabel }]}>
+                  {sel.label}
+                  {sel.soFar ? ' so far' : ''}
+                </Text>
                 <Text style={[type.footnote, tabularNums, { color: colors.label, fontWeight: '600' }]}>
                   {formatValue(sel.value)}
                 </Text>

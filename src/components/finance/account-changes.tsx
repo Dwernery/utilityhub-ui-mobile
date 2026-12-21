@@ -95,7 +95,7 @@ export function AccountChangesList({ data, year }: { data: YearAccountChanges | 
   if (!data) {
     return (
       <Card>
-        <Text style={[type.subheadline, styles.empty]}>No account balances for a complete month in {year}.</Text>
+        <Text style={[type.subheadline, styles.empty]}>No account balances in {year}.</Text>
       </Card>
     );
   }
@@ -109,6 +109,7 @@ export function AccountChangesList({ data, year }: { data: YearAccountChanges | 
       </View>
       <Text style={[type.caption1, styles.period]}>
         {data.from === data.to ? data.to : `${data.from} to ${data.to}`}
+        {data.soFar && ' so far'}
         {data.partial && `. Account balances start in ${data.from}, so this won't match the yearly change in net worth.`}
       </Text>
       {SECTIONS.map(({ key, title, tone, sign }) => {

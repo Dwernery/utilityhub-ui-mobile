@@ -37,8 +37,11 @@ describe('getMonthlyChartData', () => {
     expect(getMonthlyChartData(shuffled, 2025).map((p) => p.month)).toEqual(['January', 'February', 'March']);
   });
 
-  it('excludes the in-progress current month', () => {
-    expect(getMonthlyChartData(history, 2026)).toEqual([{ month: 'October', netWorth: 2000 }]);
+  it('ends with the current month so far, marked', () => {
+    expect(getMonthlyChartData(history, 2026)).toEqual([
+      { month: 'October', netWorth: 2000, isCurrentMonth: false },
+      { month: 'November', netWorth: 2500, isCurrentMonth: true },
+    ]);
   });
 });
 

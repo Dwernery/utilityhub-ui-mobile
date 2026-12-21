@@ -36,7 +36,7 @@ export default function AccountYear() {
 
   // A falling liability is good news.
   const sign = account.category === 'LIABILITY' ? -1 : 1;
-  const chart = account.months.map((m) => ({ label: m.month.slice(0, 3), value: m.balance }));
+  const chart = account.months.map((m) => ({ label: m.month.slice(0, 3), value: m.balance, soFar: m.soFar }));
 
   return (
     <>
@@ -77,10 +77,13 @@ export default function AccountYear() {
                 key={m.key}
                 style={styles.row}
                 accessible
-                accessibilityLabel={`${m.month}: ${fmt(m.balance)}${
+                accessibilityLabel={`${m.month}${m.soFar ? ' so far' : ''}: ${fmt(m.balance)}${
                   m.change ? `, ${m.change > 0 ? 'up' : 'down'} ${fmt(Math.abs(m.change))}` : ''
                 }`}>
-                <Text style={[type.subheadline, { flex: 1, color: colors.label, fontWeight: '600' }]}>{m.month.slice(0, 3)}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={[type.subheadline, { color: colors.label, fontWeight: '600' }]}>{m.month.slice(0, 3)}</Text>
+                  {m.soFar && <Text style={[type.caption2, { color: colors.secondaryLabel }]}>so far</Text>}
+                </View>
                 <Text style={[type.subheadline, tabularNums, styles.amount, { color: colors.label, fontWeight: '700' }]} numberOfLines={1} adjustsFontSizeToFit>
                   {fmt(m.balance)}
                 </Text>

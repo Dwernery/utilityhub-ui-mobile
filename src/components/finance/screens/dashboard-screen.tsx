@@ -33,7 +33,7 @@ export default function Dashboard() {
   const year = selectedYear ?? years.at(-1) ?? null;
 
   const chart = useMemo(
-    () => (year ? getMonthlyChartData(history, year).map((d) => ({ label: d.month.slice(0, 3), value: d.netWorth })) : []),
+    () => (year ? getMonthlyChartData(history, year).map((d) => ({ label: d.month.slice(0, 3), value: d.netWorth, soFar: d.isCurrentMonth })) : []),
     [history, year],
   );
   const chartView = (height: number | 'fill') => (
@@ -44,7 +44,7 @@ export default function Dashboard() {
       formatY={formatThousands}
       formatValue={(n) => Currencyformatter.format(n)}
       height={height}
-      emptyText="No complete months yet"
+      emptyText="No months yet"
       accessibilityLabel={`Net worth by month in ${year}: ${describeSeries(chart, (n) => Currencyformatter.format(n))}`}
     />
   );
