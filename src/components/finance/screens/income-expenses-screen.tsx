@@ -30,7 +30,7 @@ function TransactionRow({ t, first, onTogglePaid, busy }: { t: Transaction; firs
     <Pressable
       onPress={() => router.push({ pathname: '/finances/transaction/[id]', params: { id: String(t.id) } })}
       accessibilityRole="button"
-      accessibilityLabel={`${t.name}, ${fmt(t.amount)}${t.paid ? ', paid' : ''}`}
+      accessibilityLabel={`${t.name}, ${fmt(t.amount)}${t.cash ? '' : ', non-cash'}${t.paid ? ', paid' : ''}`}
       accessibilityHint="Edit or delete"
       style={({ pressed }) => [styles.row, !first && styles.rowBorder, pressed && { backgroundColor: colors.fill }]}>
       <Pressable
@@ -46,9 +46,13 @@ function TransactionRow({ t, first, onTogglePaid, busy }: { t: Transaction; firs
           tintColor={t.paid ? (income ? colors.positive : colors.negative) : colors.tertiaryLabel}
         />
       </Pressable>
-      <Text style={[type.subheadline, styles.name, t.paid && styles.paidName]} numberOfLines={2}>
-        {t.name}
-      </Text>
+      <View style={styles.nameCol}>
+        <Text style={[type.subheadline, styles.name, t.paid && styles.paidName]} numberOfLines={2}>
+          {t.name}
+        </Text>
+        {/* Not counted in Net Cash Flow. */}
+        {!t.cash && <Text style={[type.caption2, styles.nonCash]}>Non-cash</Text>}
+      </View>
       <Text style={[type.subheadline, tabularNums, { color: income ? colors.positive : colors.negative, fontWeight: '700' }]}>
         {fmt(t.amount)}
       </Text>
@@ -67,7 +71,6 @@ export default function IncomeExpenses() {
 
   const filtered = transactions.filter((t) => (filter === 'PAID' ? t.paid : filter === 'UNPAID' ? !t.paid : true));
   const totals = transactionTotals(filtered);
-  const positive = totals.netIncome >= 0;
 
   const togglePaid = (t: Transaction) => {
     haptics.tap();
@@ -151,8 +154,8 @@ export default function IncomeExpenses() {
                 <ColorTile label="Total Expenses" value={totals.expenses} color={financeSurfaces.tile.expense} />
               </View>
               <View style={[styles.tileRow, wide && styles.flex]}>
-                <ColorTile label="Net Cash Flow" value={totals.netCashFlow} color={positive ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
-                <ColorTile label="Net Income" value={totals.netIncome} color={positive ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
+                <ColorTile label="Net Cash Flow" value={totals.netCashFlow} color={totals.netCashFlow >= 0 ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
+                <ColorTile label="Net Income" value={totals.netIncome} color={totals.netIncome >= 0 ? financeSurfaces.tile.positive : financeSurfaces.tile.negative} />
               </View>
             </View>
 
@@ -224,7 +227,9 @@ const styles = StyleSheet.create({
   group: { borderRadius: radius.lg, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: colors.secondaryGroupedBackground },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
   rowBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
-  name: { flex: 1, color: colors.label, fontWeight: '500' },
+  nameCol: { flex: 1, gap: 1 },
+  name: { color: colors.label, fontWeight: '500' },
+  nonCash: { color: colors.secondaryLabel },
   paidName: { color: colors.secondaryLabel },
   empty: { color: colors.tertiaryLabel, padding: spacing.lg },
 });
