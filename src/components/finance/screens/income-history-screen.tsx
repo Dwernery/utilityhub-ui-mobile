@@ -34,7 +34,9 @@ export default function IncomeHistory() {
 
   const list = year ? getSourcesForYear(sources, year) : [];
   const total = year ? getYearTotal(sources, year) : 0;
-  const { change, changePercent } = year ? getIncomeYoY(sources, year) : { change: 0, changePercent: 0 };
+  const { change, changePercent, hasPrevious, firstYear } = year
+    ? getIncomeYoY(sources, year)
+    : { change: 0, changePercent: 0, hasPrevious: false, firstYear: true };
   const up = change >= 0;
 
   const addYear = () =>
@@ -142,6 +144,13 @@ export default function IncomeHistory() {
                     <Text style={[type.headline, { color: colors.label, flex: 1 }]}>Total</Text>
                     <Text style={[type.title3, tabularNums, { color: colors.positive }]}>{fmt(total)}</Text>
                   </View>
+                  {!hasPrevious ? (
+                    <View style={styles.yoyRow}>
+                      <Text style={[type.footnote, { color: colors.secondaryLabel }]}>
+                        {firstYear ? 'First year recorded' : `No income recorded for ${year - 1}`}
+                      </Text>
+                    </View>
+                  ) : (
                   <View style={styles.yoyRow} accessible accessibilityLabel={`Versus ${year - 1}: ${up ? 'up' : 'down'} ${fmt(Math.abs(change))}`}>
                     <Text style={[type.footnote, { color: colors.secondaryLabel, flex: 1 }]}>vs {year - 1}</Text>
                     <SymbolView name={up ? 'arrow.up.right' : 'arrow.down.right'} size={12} weight="bold" tintColor={up ? colors.positive : colors.negative} />
@@ -151,6 +160,7 @@ export default function IncomeHistory() {
                       {Math.abs(changePercent).toFixed(1)}%)
                     </Text>
                   </View>
+                  )}
                 </Card>
               </View>
               {yearTotals.length > 0 && (

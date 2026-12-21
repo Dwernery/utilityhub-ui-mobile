@@ -864,7 +864,9 @@
         "currentTotal": 92500,
         "prevTotal": 90000,
         "change": 2500,
-        "changePercent": 2.777778
+        "changePercent": 2.777778,
+        "hasPrevious": true,
+        "firstYear": false
       }
     },
     {
@@ -880,7 +882,9 @@
         "currentTotal": 80000,
         "prevTotal": 0,
         "change": 80000,
-        "changePercent": 0
+        "changePercent": 0,
+        "hasPrevious": false,
+        "firstYear": true
       }
     },
     {
