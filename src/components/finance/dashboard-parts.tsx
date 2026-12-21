@@ -122,7 +122,7 @@ export function MonthlyList({ rows, onOpen }: { rows: MonthRow[]; onOpen: (row: 
             accessibilityRole={tappable ? 'button' : undefined}
             accessibilityLabel={
               m.hasData
-                ? `${m.month}${m.isCurrentMonth ? ', current month' : ''}: ${fmt(m.netWorth ?? 0)}, ${up ? 'up' : 'down'} ${fmt(Math.abs(m.change ?? 0))}`
+                ? `${m.month}${m.isCurrentMonth ? ', month to date' : ''}: ${fmt(m.netWorth ?? 0)}, ${up ? 'up' : 'down'} ${fmt(Math.abs(m.change ?? 0))}`
                 : `${m.month}: no data${m.isCurrentMonth ? ', tap to add' : ''}`
             }
             style={({ pressed }) => [
@@ -132,7 +132,12 @@ export function MonthlyList({ rows, onOpen }: { rows: MonthRow[]; onOpen: (row: 
             ]}>
             <View style={[styles.inline, { flex: 1 }]}>
               <Text style={[type.subheadline, { color: colors.label, fontWeight: '600' }]}>{m.month.slice(0, 3)}</Text>
-              {m.isCurrentMonth && <View style={styles.nowDot} />}
+              {m.isCurrentMonth &&
+                (m.hasData ? (
+                  <Text style={[type.caption2, { color: colors.secondaryLabel, fontWeight: '600' }]}>MTD</Text>
+                ) : (
+                  <View style={styles.nowDot} />
+                ))}
             </View>
             {m.hasData ? (
               <>
