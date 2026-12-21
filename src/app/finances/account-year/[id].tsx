@@ -77,12 +77,12 @@ export default function AccountYear() {
                 key={m.key}
                 style={styles.row}
                 accessible
-                accessibilityLabel={`${m.month}${m.soFar ? ' so far' : ''}: ${fmt(m.balance)}${
+                accessibilityLabel={`${m.month}${m.soFar ? ' month to date' : ''}: ${fmt(m.balance)}${
                   m.change ? `, ${m.change > 0 ? 'up' : 'down'} ${fmt(Math.abs(m.change))}` : ''
                 }`}>
                 <View style={{ flex: 1 }}>
                   <Text style={[type.subheadline, { color: colors.label, fontWeight: '600' }]}>{m.month.slice(0, 3)}</Text>
-                  {m.soFar && <Text style={[type.caption2, { color: colors.secondaryLabel }]}>so far</Text>}
+                  {m.soFar && <Text style={[type.caption2, { color: colors.secondaryLabel }]}>MTD</Text>}
                 </View>
                 <Text style={[type.subheadline, tabularNums, styles.amount, { color: colors.label, fontWeight: '700' }]} numberOfLines={1} adjustsFontSizeToFit>
                   {fmt(m.balance)}

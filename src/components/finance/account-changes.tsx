@@ -109,7 +109,7 @@ export function AccountChangesList({ data, year }: { data: YearAccountChanges | 
       </View>
       <Text style={[type.caption1, styles.period]}>
         {data.from === data.to ? data.to : `${data.from} to ${data.to}`}
-        {data.soFar && ' so far'}
+        {data.soFar && ' MTD'}
         {data.partial && `. Account balances start in ${data.from}, so this won't match the yearly change in net worth.`}
       </Text>
       {SECTIONS.map(({ key, title, tone, sign }) => {

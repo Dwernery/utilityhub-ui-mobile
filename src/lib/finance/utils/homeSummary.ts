@@ -11,7 +11,7 @@ export interface AccountChange extends AccountBalance {
 export interface FinanceHomeSummary {
   /** Latest month this year, the current one so far included (before this year has one, last year's latest). */
   netWorth: number;
-  /** The month netWorth is from: "December so far" for the current month; null with no data. */
+  /** The month netWorth is from: "December MTD" for the current month; null with no data. */
   currentLabel: string | null;
   /** vs. previous year's December snapshot */
   dollarChange: number;
@@ -60,7 +60,7 @@ export function financeHomeSummary(
   }
 
   const netWorth = headline.netWorth;
-  const currentLabel = `${MONTH_LABELS[isoMonth(headline.date) - 1]}${headline.date.slice(0, 7) === thisMonth ? ' so far' : ''}`;
+  const currentLabel = `${MONTH_LABELS[isoMonth(headline.date) - 1]}${headline.date.slice(0, 7) === thisMonth ? ' MTD' : ''}`;
   const prevYearEnd = [...all].sort(byDate).find((e) => e.date === `${currentYear - 1}-12-01`);
   const prevYearEndNetWorth = prevYearEnd?.netWorth || netWorth;
   const dollarChange = netWorth - prevYearEndNetWorth;

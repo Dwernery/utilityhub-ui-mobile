@@ -128,4 +128,4 @@ Not covered: typing (the iOS 27 simulator clipboard doesn't work, and the driver
 - [x] The logic is in `lib/finance/utils/accountChanges.ts` (web: `utils/accountChanges.js`), covered by the shared finance cases. No API change.
 
 ## Finance current month counts, so far (2026-12-20, with the web)
-- [x] The net worth card, year high/low, chart, Accounts view, account sheet and Home card now use the current month as it stands, instead of stopping at the last complete month. It's labelled "so far", and the chart draws the line to it dashed. Best/worst month and the averages still use complete months only. Before a new year has any entry, the Home card shows last year's latest with no change (it used to show $0).
+- [x] The net worth card, year high/low, chart, Accounts view, account sheet and Home card now use the current month as it stands, instead of stopping at the last complete month. It's labelled "MTD" (month to date), and the chart draws the line to it dashed. Best/worst month and the averages still use complete months only. Before a new year has any entry, the Home card shows last year's latest with no change (it used to show $0).

@@ -19,7 +19,7 @@ export interface SeriesPoint {
   /** Category label, e.g. "Jan" or "2024" */
   label: string;
   value: number;
-  /** A figure still changing (the current month): the line to it is dashed and the bubble says "so far". Last point only. */
+  /** A figure still changing (the current month): the line to it is dashed and the bubble says "MTD". Last point only. */
   soFar?: boolean;
 }
 
@@ -195,7 +195,7 @@ export function LineChart({
                 ]}>
                 <Text style={[type.caption1, { color: colors.secondaryLabel }]}>
                   {sel.label}
-                  {sel.soFar ? ' so far' : ''}
+                  {sel.soFar ? ' MTD' : ''}
                 </Text>
                 <Text style={[type.footnote, tabularNums, { color: colors.label, fontWeight: '600' }]}>
                   {formatValue(sel.value)}
